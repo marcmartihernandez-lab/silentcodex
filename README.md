@@ -1,0 +1,58 @@
+# Web de SilentCodex
+
+La web pública de SilentCodex. Es HTML, CSS y JavaScript sin nada que instalar ni compilar.
+
+- **GitHub Pages:** https://marcmartihernandez-lab.github.io/silentcodex/
+- **Cloudflare Pages:** https://silentcode.pages.dev (durante los partidos, los bloqueos de LaLiga a veces la cortan en España)
+
+## Cómo se publica
+
+Todo lo que se guarda en la rama `main` se publica solo en las dos direcciones en uno o dos minutos.
+Puedes ver si ha ido bien en la pestaña **Actions** del repositorio.
+
+## Cómo hacer un cambio
+
+1. Clona el repositorio (solo la primera vez):
+   ```
+   git clone https://github.com/marcmartihernandez-lab/silentcodex.git
+   ```
+2. Antes de empezar, baja lo último que hayan subido los demás:
+   ```
+   git pull
+   ```
+3. Haz el cambio y míralo en tu ordenador antes de subirlo. Abre una consola en la carpeta y ejecuta:
+   ```
+   python -m http.server 8778
+   ```
+   Después abre http://localhost:8778
+4. Súbelo:
+   ```
+   git add -A
+   git commit -m "Qué has cambiado"
+   git push
+   ```
+   Si `git push` dice que hay cambios nuevos, haz `git pull` y vuelve a hacer `git push`.
+
+Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. Leerá este archivo.
+
+## Archivos
+
+| Archivo | Qué es |
+|---|---|
+| `index.html` | La página principal: textos, secciones y datos para Google |
+| `estilo.css` | Todo el diseño |
+| `app.js` | WhatsApp y correo de contacto, la reserva de prueba, el comparador antes/después y las animaciones |
+| `privacidad.html` | La página de privacidad |
+| `img/` | Fotos (de ejemplo, hechas con IA) |
+| `fuentes/` | Tipografías (alojadas aquí: la web no llama a ningún servidor de fuera) |
+| `.github/workflows/cloudflare.yml` | La publicación automática en Cloudflare |
+
+## Normas
+
+- **Hablamos en plural:** somos un equipo de tres (Almería, Huelva y A Coruña). Nada de «yo hago».
+- **Estilo:** oscuro premium, fondo casi negro, un único acento azul `#7c9bff`. Las explicaciones están al principio de `estilo.css`.
+- **Si cambias `estilo.css` o `app.js`**, sube el número `?v=` con el que se enlazan en `index.html` (y en `privacidad.html`). Si no lo haces, los navegadores seguirán mostrando la versión vieja.
+- **Fotos:** en formato `.jpg`, de menos de 300 KB cada una. Si son de IA, que se diga en la página.
+- **Nunca subas** contraseñas, claves, tokens ni datos de clientes. **El repositorio es público.**
+- **No pongas** maquetas con el nombre de negocios reales sin su permiso.
+- Esta web no usa cookies ni analítica. Si alguna vez se añaden, hay que cambiar `privacidad.html`.
