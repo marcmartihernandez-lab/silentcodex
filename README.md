@@ -41,6 +41,7 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 |---|---|
 | `index.html` | La página principal: textos, secciones y datos para Google |
 | `estilo.css` | Todo el diseño |
+| `mapa.js` | El contorno de España y Portugal para el mapa de «Dónde estamos» (Natural Earth, dominio público) |
 | `app.js` | WhatsApp y correo de contacto, la reserva de prueba, el comparador antes/después y las animaciones |
 | `privacidad.html` | La página de privacidad |
 | `img/` | Fotos (de ejemplo, hechas con IA) |
