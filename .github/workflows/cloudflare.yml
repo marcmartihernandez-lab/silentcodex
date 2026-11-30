@@ -1,7 +1,7 @@
 # Publica la web en Cloudflare Pages (https://silentcode.pages.dev) cada vez que se guarda algo en main.
 # GitHub Pages (https://marcmartihernandez-lab.github.io/silentcodex/) se publica solo, sin este archivo.
 # Necesita el secreto CLOUDFLARE_API_TOKEN en Settings → Secrets and variables → Actions
-# (token de Cloudflare con el permiso «Cloudflare Pages: Edit»). Sin el secreto, este paso se salta.
+# (token de Cloudflare con el permiso «Cloudflare Pages: Edit»). Sin el secreto, la ejecución sale en rojo.
 name: Publicar en Cloudflare
 
 on:
@@ -28,8 +28,10 @@ jobs:
         id: token
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "::warning::Falta el secreto CLOUDFLARE_API_TOKEN: no se publica en Cloudflare."
+            # Antes solo avisaba y nadie se enteraba de que Cloudflare no se actualizaba: ahora sale en rojo.
+            echo "::error::Falta el secreto CLOUDFLARE_API_TOKEN: silentcode.pages.dev NO se ha actualizado (GitHub Pages sí)."
             echo "hay=no" >> "$GITHUB_OUTPUT"
+            exit 1
           else
             echo "hay=si" >> "$GITHUB_OUTPUT"
           fi
