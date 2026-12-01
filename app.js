@@ -4,6 +4,7 @@
 const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
 
 (function () {
+  const raiz0 = document.documentElement;
   // Enlaces de contacto
   const conWa = /^\d{9,15}$/.test(CONTACTO.whatsapp);
   const conCorreo = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(CONTACTO.correo);
@@ -62,9 +63,10 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
   });
 })();
 
-// Efectos de la página. Todos son opcionales: sin JS o con «reducir movimiento» la web se ve igual de completa.
+// Efectos de la página. Todos son opcionales: sin JS (o con ?quieto=1) la web se ve igual de completa.
 (function () {
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const raiz0 = document.documentElement;
+  const quieto = raiz0.classList.contains("quieto");
   const raiz = document.documentElement;
 
   // Comparadores antes/después: la barra se arrastra con ratón, dedo o teclado (es un input range)
@@ -151,9 +153,10 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
 
 // ===== v6 (2026-11-30): entrada, fondo animado, cinta, calculadora, globo, asistente y tarjetas 3D =====
 (function () {
+  const raiz0 = document.documentElement;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-  const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const quieto = raiz0.classList.contains("quieto");
   const raiz = document.documentElement;
   const euros = (n) => Math.round(n).toLocaleString("es-ES") + " €";
 
@@ -185,22 +188,28 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
     return pedir;
   }
 
-  // PORTADA: suelo en perspectiva que avanza y anillos con puntos que orbitan
+  // PORTADA: túnel de estrellas que salen de detrás del logo y suelo en perspectiva que avanza (v7, como la demo de Kronos)
   const fondo = $(".fondo-portada");
   if (fondo) {
     let rx = 0, ry = 0;
     addEventListener("pointermove", (e) => { rx = e.clientX / innerWidth - 0.5; ry = e.clientY / innerHeight - 0.5; }, { passive: true });
+    const estrellas = Array.from({ length: 160 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random(), v: Math.random() * 0.006, azul: Math.random() < 0.45 }));
     lienzo(fondo, (cx, W, H, t) => {
       cx.clearRect(0, 0, W, H);
       const ox = W / 2 + rx * 24;
-      const ay = 170 + ry * 10;
-      for (let i = 0; i < 3; i++) {
-        const r = Math.min(W * 0.46, 560) * (0.55 + i * 0.22);
-        cx.beginPath(); cx.ellipse(ox, ay, r, r * 0.16, 0, 0, Math.PI * 2);
-        cx.strokeStyle = `rgba(124,155,255,${0.2 - i * 0.05})`; cx.lineWidth = 1.2; cx.stroke();
-        const a = t / (3200 + i * 900) + i * 2;
-        cx.beginPath(); cx.arc(ox + Math.cos(a) * r, ay + Math.sin(a) * r * 0.16, 2.4, 0, 7);
-        cx.fillStyle = "rgba(190,205,255,.9)"; cx.fill();
+      // halo azul detrás del logo
+      const fy = 190 + ry * 10, halo = cx.createRadialGradient(ox, fy, 0, ox, fy, Math.max(W, 700) * 0.45);
+      halo.addColorStop(0, "rgba(124,155,255,.18)"); halo.addColorStop(1, "rgba(124,155,255,0)");
+      cx.fillStyle = halo; cx.fillRect(0, 0, W, H);
+      const esc = Math.max(W, H) * 0.11;
+      for (const e of estrellas) {
+        if (!quieto) { e.z -= 0.005 + e.v; if (e.z < 0.02) { e.x = Math.random() * 2 - 1; e.y = Math.random() * 2 - 1; e.z = 1; } }
+        const z0 = Math.min(1, e.z + 0.05);
+        const x1 = ox + e.x / e.z * esc, y1 = fy + e.y / e.z * esc, x0 = ox + e.x / z0 * esc, y0 = fy + e.y / z0 * esc;
+        if (x1 < -20 || x1 > W + 20 || y1 < -20 || y1 > H + 20) { if (!quieto) e.z = 0; continue; }
+        const luz = Math.min(1, (1 - e.z) * 1.3);
+        cx.strokeStyle = e.azul ? `rgba(124,155,255,${luz * 0.75})` : `rgba(235,240,255,${luz * 0.55})`;
+        cx.lineWidth = 0.6 + (1 - e.z) * 1.6; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1, y1); cx.stroke();
       }
       const hor = H * 0.52, avance = quieto ? 0 : (t / 45) % 60;
       cx.lineWidth = 1;
@@ -479,6 +488,129 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
       e.preventDefault();
       const v = $("#chat-txt").value.trim();
       if (v) { responder(v); $("#chat-txt").value = ""; }
+    });
+  }
+})();
+
+// ===== v7 (2026-12-01): movimiento «vivo» como la demo de Kronos, en el azul de la marca =====
+(function () {
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const quieto = document.documentElement.classList.contains("quieto");
+
+  // Fondo fijo: luces azules que flotan e iconos (código, móvil, chat, estrella, rayo) girando despacio
+  const cv = $("#fondo-vivo");
+  if (cv) {
+    const cx = cv.getContext("2d");
+    let W = 0, H = 0;
+    const azar = (a, b) => a + Math.random() * (b - a);
+    const luces = Array.from({ length: 6 }, (_, i) => ({ x: Math.random(), y: Math.random(), r: azar(0.18, 0.34), vx: azar(-1, 1) * 0.00012,
+      vy: azar(-1, 1) * 0.0001, c: i % 3 === 2 ? "95,208,138" : "124,155,255", a: azar(0.05, 0.09) }));
+    const formas = ["codigo", "movil", "chat", "estrella", "rayo"];
+    const iconos = Array.from({ length: innerWidth < 700 ? 9 : 16 }, () => ({ x: Math.random(), y: Math.random(), s: azar(20, 46), vx: azar(-1, 1) * 0.00009,
+      vy: azar(-1, 1) * 0.00008, r: Math.random() * 6.3, vr: azar(-1, 1) * 0.004, f: formas[Math.floor(Math.random() * formas.length)], a: azar(0.07, 0.16) }));
+    const icono = (i) => {
+      const s = i.s;
+      cx.save(); cx.translate(i.x * W, i.y * H); cx.rotate(i.r); cx.globalAlpha = i.a;
+      cx.fillStyle = "#9bb3ff"; cx.strokeStyle = "#9bb3ff"; cx.lineWidth = 2.2; cx.lineCap = "round"; cx.lineJoin = "round"; cx.beginPath();
+      if (i.f === "codigo") { // </>
+        cx.moveTo(-s * 0.2, -s * 0.3); cx.lineTo(-s * 0.5, 0); cx.lineTo(-s * 0.2, s * 0.3);
+        cx.moveTo(s * 0.2, -s * 0.3); cx.lineTo(s * 0.5, 0); cx.lineTo(s * 0.2, s * 0.3);
+        cx.moveTo(s * 0.08, -s * 0.38); cx.lineTo(-s * 0.08, s * 0.38); cx.stroke();
+      } else if (i.f === "movil") {
+        cx.roundRect ? cx.roundRect(-s * 0.26, -s * 0.45, s * 0.52, s * 0.9, s * 0.1) : cx.rect(-s * 0.26, -s * 0.45, s * 0.52, s * 0.9); cx.stroke();
+        cx.beginPath(); cx.arc(0, s * 0.33, s * 0.04, 0, 7); cx.fill();
+      } else if (i.f === "chat") {
+        cx.roundRect ? cx.roundRect(-s * 0.45, -s * 0.32, s * 0.9, s * 0.56, s * 0.14) : cx.rect(-s * 0.45, -s * 0.32, s * 0.9, s * 0.56); cx.stroke();
+        cx.beginPath(); cx.moveTo(-s * 0.2, s * 0.24); cx.lineTo(-s * 0.3, s * 0.44); cx.lineTo(0, s * 0.24); cx.stroke();
+      } else if (i.f === "estrella") {
+        for (let k = 0; k < 10; k++) { const r = k % 2 ? s * 0.2 : s * 0.45, a = k * Math.PI / 5 - Math.PI / 2; cx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+        cx.closePath(); cx.fill();
+      } else {
+        cx.moveTo(s * 0.1, -s * 0.5); cx.lineTo(-s * 0.25, s * 0.05); cx.lineTo(0, s * 0.05); cx.lineTo(-s * 0.1, s * 0.5); cx.lineTo(s * 0.25, -s * 0.05); cx.lineTo(0, -s * 0.05);
+        cx.closePath(); cx.fill();
+      }
+      cx.restore();
+    };
+    const dibuja = () => {
+      cx.clearRect(0, 0, W, H);
+      for (const l of luces) {
+        if (!quieto) { l.x += l.vx; l.y += l.vy; if (l.x < -0.2 || l.x > 1.2) l.vx *= -1; if (l.y < -0.2 || l.y > 1.2) l.vy *= -1; }
+        const r = l.r * Math.max(W, H), g = cx.createRadialGradient(l.x * W, l.y * H, 0, l.x * W, l.y * H, r);
+        g.addColorStop(0, `rgba(${l.c},${l.a})`); g.addColorStop(1, `rgba(${l.c},0)`); cx.fillStyle = g; cx.fillRect(0, 0, W, H);
+      }
+      for (const i of iconos) {
+        if (!quieto) { i.x += i.vx; i.y += i.vy; i.r += i.vr; if (i.x < -0.05 || i.x > 1.05) i.vx *= -1; if (i.y < -0.05 || i.y > 1.05) i.vy *= -1; }
+        icono(i);
+      }
+      if (!quieto) requestAnimationFrame(dibuja);
+    };
+    const tam = () => {
+      const dpr = Math.min(devicePixelRatio || 1, 1.5); W = innerWidth; H = innerHeight;
+      cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      if (quieto) dibuja();
+    };
+    addEventListener("resize", tam); tam();
+    if (!quieto) requestAnimationFrame(dibuja);
+  }
+
+  // Barra de lectura
+  const barra = $("#progreso");
+  let pend = false;
+  addEventListener("scroll", () => {
+    if (pend || !barra) return; pend = true;
+    requestAnimationFrame(() => {
+      pend = false;
+      const total = document.documentElement.scrollHeight - innerHeight;
+      barra.style.setProperty("--avance", total > 0 ? (scrollY / total).toFixed(4) : 0);
+    });
+  }, { passive: true });
+
+  // Titulares que suben palabra a palabra al entrar en pantalla
+  const titulares = $$(".servicios > .ancho > h2, .antes-despues h2, .demo h2, .calculo h2, .precios h2, .proceso > h2, .zonas h2, .preguntas h2");
+  const verTit = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
+    if (e.isIntersecting) { e.target.classList.add("visto"); verTit.unobserve(e.target); }
+  }), { threshold: 0.2 }) : null;
+  titulares.forEach((h) => {
+    let n = 0;
+    const partir = (nodo) => [...nodo.childNodes].forEach((c) => {
+      if (c.nodeType === 3) {
+        const frag = document.createDocumentFragment();
+        c.textContent.split(/(\s+)/).forEach((t) => {
+          if (!t) return;
+          if (/^\s+$/.test(t)) { frag.append(t); return; }
+          const w = document.createElement("span"); w.className = "palabra";
+          const d = document.createElement("span"); d.textContent = t; d.style.setProperty("--n", n++);
+          w.append(d); frag.append(w);
+        });
+        c.replaceWith(frag);
+      } else if (c.nodeType === 1) partir(c);
+    });
+    partir(h);
+    h.classList.add("sube");
+    if (verTit && !quieto) verTit.observe(h); else h.classList.add("visto");
+  });
+
+  // Tarjetas que se inclinan y brillan donde pasas el ratón (en el móvil se quedan quietas)
+  if (!quieto && matchMedia("(pointer: fine)").matches) {
+    $$(".proceso li, .youtube, .calculo-resultado, .tabla-envoltura, .marco").forEach((el) => {
+      el.classList.add("vivo");
+      const fuerza = el.matches(".youtube, .tabla-envoltura") ? 3 : 8;
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        el.style.setProperty("--mx", x * 100 + "%"); el.style.setProperty("--my", y * 100 + "%");
+        el.classList.add("moviendo");
+        el.style.transform = `perspective(900px) rotateY(${(x - 0.5) * fuerza}deg) rotateX(${(0.5 - y) * fuerza}deg) translateY(-3px)`;
+      });
+      el.addEventListener("pointerleave", () => { el.classList.remove("moviendo"); el.style.transform = ""; });
+    });
+    // las tarjetas de «Y además» ya se inclinan: solo se les añade el brillo
+    $$(".extras article").forEach((el) => {
+      el.classList.add("vivo");
+      el.addEventListener("pointermove", (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty("--mx", ((e.clientX - r.left) / r.width) * 100 + "%"); el.style.setProperty("--my", ((e.clientY - r.top) / r.height) * 100 + "%");
+      });
     });
   }
 })();

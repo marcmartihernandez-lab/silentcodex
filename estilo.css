@@ -388,12 +388,12 @@ details p { color: var(--suave); padding: 0 40px 24px 0; max-width: 64ch; }
   .contacto { padding: 110px 0 100px; }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
-  .js .aparece { opacity: 1; transform: none; }
-  .marca-gigante p { opacity: 1; transform: none; }
-  .logo-nombre span, .marca-gigante span { animation: none !important; }
-}
+/* Todo quieto solo con ?quieto=1 (v7, decisión de Marc: como la demo de Kronos, se mueve aunque Windows tenga apagados
+   los «efectos de animación»; respetándolo, en su PC la web se veía parada) */
+html.quieto *, html.quieto *::before, html.quieto *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+html.quieto.js .aparece { opacity: 1; transform: none; }
+html.quieto .marca-gigante p { opacity: 1; transform: none; }
+html.quieto .logo-nombre span, html.quieto .marca-gigante span { animation: none !important; }
 
 /* ===== v6 (2026-11-30): entrada, fondo animado, cinta, calculadora, globo, asistente y tarjetas 3D ===== */
 
@@ -519,8 +519,26 @@ details p { color: var(--suave); padding: 0 40px 24px 0; max-width: 64ch; }
   .mapa-aviso { display: none; }
   .cifras { gap: 24px; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .js #entrada { display: none; }
-  .cinta-pista { animation: none !important; }
-}
+html.quieto.js #entrada { display: none; }
+html.quieto .cinta-pista { animation: none !important; }
 .lugares .toda-espana { color: var(--acento); }
+
+/* ===== v7 (2026-12-01): movimiento «vivo» como la demo de Kronos, en el azul de la marca ===== */
+/* Fondo fijo con luces azules suaves e iconos (código, móvil, chat, estrella, rayo) flotando detrás de todo */
+#fondo-vivo { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+main, .pie { position: relative; z-index: 1; }
+/* Barra de lectura */
+#progreso { position: fixed; top: 0; left: 0; height: 3px; width: 100%; z-index: 70; transform-origin: 0 50%; transform: scaleX(var(--avance, 0));
+  background: linear-gradient(90deg, var(--acento), #c9d6ff); box-shadow: 0 0 12px rgba(124, 155, 255, .8); pointer-events: none; }
+/* Titulares que suben palabra a palabra */
+.sube .palabra { display: inline-block; overflow: hidden; vertical-align: bottom; padding-bottom: .08em; margin-bottom: -.08em; }
+.sube .palabra > span { display: inline-block; transform: translateY(105%); transition: transform .8s var(--ease); transition-delay: calc(var(--n) * 70ms); }
+.sube.visto .palabra > span { transform: none; }
+html.quieto .sube .palabra > span { transform: none; }
+/* Tarjetas que se inclinan y brillan donde pasas el ratón */
+.vivo { position: relative; transform-style: preserve-3d; transition: transform .5s var(--ease), box-shadow .3s; }
+.vivo::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .3s;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(124, 155, 255, .16), transparent 45%); }
+.vivo:hover::after { opacity: 1; }
+.vivo:hover { box-shadow: 0 30px 60px -30px rgba(124, 155, 255, .45); }
+.vivo.moviendo { transition: transform .08s linear, box-shadow .3s; }
