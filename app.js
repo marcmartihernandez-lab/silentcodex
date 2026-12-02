@@ -162,9 +162,8 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
 
   // Pantalla de entrada: se quita al cargar (y como mucho a los 2,5 s)
   const quitarEntrada = () => raiz.classList.add("listo");
-  if (document.readyState === "complete") setTimeout(quitarEntrada, 700);
-  else addEventListener("load", () => setTimeout(quitarEntrada, 700));
-  setTimeout(quitarEntrada, 2500);
+  // (v9) Con la entrada del cubo, «listo» lo pone el clic en «Entrar» (bloque v9, al final)
+  if (!raiz.classList.contains("intro")) quitarEntrada();
 
   // Lienzo que solo se redibuja mientras se ve y se adapta al tamaño
   function lienzo(cv, dibujar) {
@@ -195,9 +194,10 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
     addEventListener("pointermove", (e) => { rx = e.clientX / innerWidth - 0.5; ry = e.clientY / innerHeight - 0.5; }, { passive: true });
     const estrellas = Array.from({ length: 160 }, () => ({ x: Math.random() * 2 - 1, y: Math.random() * 2 - 1, z: Math.random(), v: Math.random() * 0.006, azul: Math.random() < 0.45 }));
     lienzo(fondo, (cx, W, H, t) => {
+      const claroAhora = raiz0.dataset.tema === "claro";
       cx.clearRect(0, 0, W, H);
       const ox = W / 2 + rx * 24;
-      // halo azul detrás del logo
+      // halo azul detrás del cubo de puntos (v8)
       const fy = 190 + ry * 10, halo = cx.createRadialGradient(ox, fy, 0, ox, fy, Math.max(W, 700) * 0.45);
       halo.addColorStop(0, "rgba(124,155,255,.18)"); halo.addColorStop(1, "rgba(124,155,255,0)");
       cx.fillStyle = halo; cx.fillRect(0, 0, W, H);
@@ -208,7 +208,7 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
         const x1 = ox + e.x / e.z * esc, y1 = fy + e.y / e.z * esc, x0 = ox + e.x / z0 * esc, y0 = fy + e.y / z0 * esc;
         if (x1 < -20 || x1 > W + 20 || y1 < -20 || y1 > H + 20) { if (!quieto) e.z = 0; continue; }
         const luz = Math.min(1, (1 - e.z) * 1.3);
-        cx.strokeStyle = e.azul ? `rgba(124,155,255,${luz * 0.75})` : `rgba(235,240,255,${luz * 0.55})`;
+        cx.strokeStyle = e.azul || claroAhora ? `rgba(${claroAhora ? "53,88,230" : "124,155,255"},${luz * 0.75})` : `rgba(235,240,255,${luz * 0.55})`;
         cx.lineWidth = 0.6 + (1 - e.z) * 1.6; cx.beginPath(); cx.moveTo(x0, y0); cx.lineTo(x1, y1); cx.stroke();
       }
       const hor = H * 0.52, avance = quieto ? 0 : (t / 45) % 60;
@@ -224,7 +224,8 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
         cx.beginPath(); cx.moveTo(ox + i * 16, hor); cx.lineTo(ox + i * 230, H * 1.25); cx.stroke();
       }
       const g = cx.createLinearGradient(0, hor - 2, 0, hor + 160);
-      g.addColorStop(0, "rgba(10,10,11,1)"); g.addColorStop(1, "rgba(10,10,11,0)");
+      const f = claroAhora ? "245,246,250" : "10,10,11";
+      g.addColorStop(0, `rgba(${f},1)`); g.addColorStop(1, `rgba(${f},0)`);
       cx.fillStyle = g; cx.fillRect(0, hor - 2, W, 162);
     });
   }
@@ -613,4 +614,199 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
       });
     });
   }
+})();
+
+// ===== v8 (2026-12-02): modo claro / oscuro y portada con el logo hecho de puntos en 3D =====
+(function () {
+  const raiz = document.documentElement;
+
+  // Modo claro / oscuro (se recuerda en este aparato; ?tema=claro para probarlo)
+  const boton = document.getElementById("tema-boton");
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const pintarTema = () => {
+    const claro = raiz.dataset.tema === "claro";
+    if (boton) boton.setAttribute("aria-label", claro ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+    if (meta) meta.content = claro ? "#f5f6fa" : "#0a0a0b";
+  };
+  pintarTema();
+  if (boton) boton.addEventListener("click", () => {
+    const claro = raiz.dataset.tema !== "claro";
+    if (claro) raiz.dataset.tema = "claro"; else delete raiz.dataset.tema;
+    try { localStorage.setItem("silentcodex-tema", claro ? "claro" : "oscuro"); } catch (e) {}
+    pintarTema();
+  });
+
+  // ENTRADA (v9, petición de Marc): el cubo del logo se va montando con miles de puntos de abajo arriba mientras gira,
+  // en ~2,5 s queda en la pose del logo, los puntos se deshacen y aparece el logo real. Al pulsar se entra en la web.
+  // Sale una vez por sesión (?intro=1 la fuerza); sin JS o con ?quieto=1 no sale.
+  const entrada = document.getElementById("entrada");
+  const caja = document.getElementById("escultura");
+  if (!entrada || !caja || !raiz.classList.contains("intro")) { raiz.classList.add("listo"); return; }
+  entrada.style.animation = "none"; // el JS va bien: ya no hace falta la salida de emergencia
+  const cv = caja.querySelector(".escultura-puntos"), cx = cv.getContext("2d");
+  const logo = caja.querySelector(".escultura-logo");
+  const palabra = entrada.querySelector(".palabra-fondo");
+  const pct = document.getElementById("entrada-pct"), estado = entrada.querySelector(".entrada-estado"), entrar = document.getElementById("entrar");
+  const movil = innerWidth < 700 || matchMedia("(pointer: coarse)").matches;
+  const N = movil ? 22 : 30; // puntos por lado de cada cara
+  const MONTAJE = 2500, DESHACER = 900; // ms
+  const azar = (a, b) => a + Math.random() * (b - a);
+  const suave = (k) => 1 - Math.pow(1 - k, 3);
+  const limita = (v) => Math.min(1, Math.max(0, v));
+
+  // Pose del logo: cubo isométrico (aristas verticales, cara de arriba en rombo)
+  const Y0 = Math.PI / 4, X0 = Math.atan(1 / Math.SQRT2);
+  const girar = (p, ay, ax) => {
+    const cy = Math.cos(ay), sy = Math.sin(ay), cX = Math.cos(ax), sX = Math.sin(ax);
+    const x1 = p[0] * cy + p[2] * sy, z1 = -p[0] * sy + p[2] * cy;
+    return [x1, p[1] * cX - z1 * sX, p[1] * sX + z1 * cX];
+  };
+
+  // Puntos sobre las 6 caras (rejilla con algo de azar) y una línea más densa en las 12 aristas
+  const P = [];
+  const cara = (eje, signo) => {
+    for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+      const u = (i + 0.5 + azar(-0.35, 0.35)) / N * 2 - 1, v = (j + 0.5 + azar(-0.35, 0.35)) / N * 2 - 1;
+      const p = [0, 0, 0]; p[eje] = signo; p[(eje + 1) % 3] = u; p[(eje + 2) % 3] = v;
+      P.push({ p, borde: false });
+    }
+  };
+  for (let e = 0; e < 3; e++) { cara(e, 1); cara(e, -1); }
+  const M = Math.round(N * 1.8);
+  for (let e = 0; e < 3; e++) for (const a of [-1, 1]) for (const b of [-1, 1]) for (let i = 0; i <= M; i++) {
+    const p = [0, 0, 0]; p[e] = i / M * 2 - 1; p[(e + 1) % 3] = a; p[(e + 2) % 3] = b;
+    P.push({ p, borde: true });
+  }
+  for (const q of P) {
+    const r = azar(1.8, 4.2), th = azar(0, 6.283), ph = Math.acos(azar(-1, 1));
+    q.s = [r * Math.sin(ph) * Math.cos(th), r * Math.sin(ph) * Math.sin(th), r * Math.cos(ph)]; // de dónde llega / adónde vuela
+    q.d = limita((q.p[1] + 1) / 2 * 0.72 + azar(0, 0.28)); // turno de llegada: de abajo arriba, con algo de azar
+    q.f = azar(0, 6.283); // fase del «respirar»
+    q.c = [190, 205, 255]; q.a = 0.7;
+  }
+
+  // Colores sacados del logo de verdad: cada punto toma el color del píxel del logo que tapa en la pose isométrica
+  const LOGO = { cx: 240, cy: 239.5, mx: 179, my: 217.5, lado: 480 }; // centro y semiejes del hexágono dentro de la imagen
+  let hw = 0, hh = 0;
+  for (const s of [-1, 1]) for (const t of [-1, 1]) for (const u of [-1, 1]) { const r = girar([s, t, u], Y0, X0); hw = Math.max(hw, Math.abs(r[0])); hh = Math.max(hh, Math.abs(r[1])); }
+  let t0 = null; // empieza cuando el logo está cargado (para tener los colores)
+  const empezar = () => { if (t0 === null) { t0 = performance.now(); pedir(); } };
+  const muestra = new Image();
+  muestra.onload = () => {
+    try {
+      const c = document.createElement("canvas"); c.width = c.height = LOGO.lado;
+      const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(muestra, 0, 0, LOGO.lado, LOGO.lado);
+      const d = g.getImageData(0, 0, LOGO.lado, LOGO.lado).data;
+      for (const q of P) {
+        const r = girar(q.p, Y0, X0);
+        const ix = Math.round(LOGO.cx + r[0] / hw * LOGO.mx), iy = Math.round(LOGO.cy - r[1] / hh * LOGO.my);
+        const k = (Math.min(LOGO.lado - 1, Math.max(0, iy)) * LOGO.lado + Math.min(LOGO.lado - 1, Math.max(0, ix))) * 4;
+        if (d[k + 3] > 8) { q.c = [d[k], d[k + 1], d[k + 2]]; q.a = 0.7 + 0.3 * d[k + 3] / 255; }
+        else { q.c = [150, 175, 255]; q.a = 0.45; }
+        if (q.borde) { q.c = q.c.map((v) => Math.min(255, v + 40)); q.a = Math.min(1, q.a + 0.25); }
+      }
+    } catch (e) {}
+    empezar();
+  };
+  muestra.onerror = empezar;
+  muestra.src = logo.currentSrc || logo.src;
+  setTimeout(empezar, 1200); // si el logo tarda, empieza igualmente
+
+  // Tamaño
+  let W = 0, H = 0, lado = 300;
+  const tam = () => {
+    const r = cv.getBoundingClientRect(); W = r.width; H = r.height;
+    const dpr = Math.min(devicePixelRatio || 1, 2); cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    lado = Math.min(H * 0.78, W * 0.72); // alto del hexágono en pantalla
+    // El logo real ocupa el mismo sitio que el cubo en su pose (en la imagen el hexágono mide 435 de 480 px)
+    caja.style.setProperty("--lado", (lado * LOGO.lado / (LOGO.my * 2)).toFixed(1) + "px");
+    pedir();
+  };
+  new ResizeObserver(tam).observe(cv);
+
+  // Ratón: inclina un poco el cubo (y luego el logo) y aparta los puntos
+  let objY = 0, objX = 0, raton = null, dentro = false;
+  const mover = (e) => {
+    if (e.pointerType === "mouse" || e.pointerType === "pen") { objY = (e.clientX / innerWidth - 0.5) * 0.7; objX = (e.clientY / innerHeight - 0.5) * -0.45; }
+    const r = cv.getBoundingClientRect(); raton = [e.clientX - r.left, e.clientY - r.top];
+    dentro = e.pointerType !== "touch";
+    if (palabra) { palabra.style.setProperty("--px", (-objY * 30).toFixed(1) + "px"); palabra.style.setProperty("--py", (objX * 20).toFixed(1) + "px"); }
+    caja.style.setProperty("--ry", (objY * 30).toFixed(1) + "deg"); caja.style.setProperty("--rx", (objX * 30).toFixed(1) + "deg");
+  };
+  addEventListener("pointermove", mover, { passive: true });
+
+  // Entrar en la web
+  let fuera = false, completo = false;
+  const entrarWeb = () => {
+    if (fuera) return;
+    fuera = true;
+    try { sessionStorage.setItem("silentcodex-intro", "1"); } catch (e) {}
+    raiz.classList.add("listo");
+    removeEventListener("pointermove", mover);
+    removeEventListener("keydown", teclas);
+    setTimeout(() => { raiz.classList.remove("intro"); entrada.hidden = true; }, 900);
+  };
+  const teclas = (e) => { if (e.key === "Enter" || e.key === " " || e.key === "Escape") { e.preventDefault(); entrarWeb(); } };
+  entrada.addEventListener("click", entrarWeb);
+  addEventListener("keydown", teclas);
+
+  let pedido = false;
+  const orden = new Uint32Array(P.length), prof = new Float32Array(P.length), sx = new Float32Array(P.length), sy = new Float32Array(P.length), al = new Float32Array(P.length);
+  let ry = -2.6, rx = 0.25; // empieza girado y llega a la pose del logo al completarse
+
+  const dibujar = (t) => {
+    const claro = raiz.dataset.tema === "claro";
+    const k = limita((t - t0) / MONTAJE); // montaje del cubo
+    const kd = limita((t - t0 - MONTAJE - 150) / DESHACER); // los puntos se deshacen y queda el logo
+    if (kd > 0 && !caja.classList.contains("revelado")) caja.classList.add("revelado");
+    if (kd >= 0.6 && !completo) { completo = true; entrada.classList.add("completo"); if (estado) estado.textContent = movil ? "Toca para entrar" : "Haz clic para entrar"; try { entrar.focus({ preventScroll: true }); } catch (e) {} }
+    if (pct && !completo) pct.textContent = String(Math.round(suave(k) * 100));
+    // giro: da vueltas mientras se monta y se frena justo en la pose del logo; el ratón lo inclina un poco
+    const peso = 1 - suave(k);
+    const tY = -2.6 * peso + objY * peso, tX = 0.25 * peso + objX * peso;
+    ry += (tY - ry) * 0.12; rx += (tX - rx) * 0.12;
+    const ay = Y0 + ry, ax = X0 + rx;
+    const esc = lado / (2 * hh), ox = W / 2, oy = H / 2;
+    const persp = 0.11 * peso;
+    const R = lado * 0.22;
+    let n = 0;
+    for (let i = 0; i < P.length; i++) {
+      const q = P[i];
+      const llegada = suave(limita((k - q.d * 0.78) / 0.22)); // 0 = aún volando, 1 = en su sitio
+      if (llegada <= 0) continue;
+      const m = kd > 0 ? suave(limita((kd - q.d * 0.3) / 0.7)) * 0.6 : 1 - llegada; // hacia fuera: al llegar o al deshacerse
+      const resp = 1 + Math.sin(t / 900 + q.f) * 0.012 * (1 - k);
+      const bx = q.p[0] * resp, by = q.p[1] * resp, bz = q.p[2] * resp;
+      const r = girar([bx + (q.s[0] - bx) * m, by + (q.s[1] - by) * m, bz + (q.s[2] - bz) * m], ay, ax);
+      const f = 1 / (1 - r[2] * persp);
+      let x = ox + r[0] * esc * f, y = oy - r[1] * esc * f;
+      if (dentro && raton && kd === 0) { // los puntos se apartan del cursor
+        const dx = x - raton[0], dy = y - raton[1], d2 = dx * dx + dy * dy;
+        if (d2 < R * R) { const d = Math.sqrt(d2) || 1, emp = (1 - d / R) * lado * 0.06; x += dx / d * emp; y += dy / d * emp; }
+      }
+      const luz = Math.max(0.3, Math.min(1, 0.5 + 0.6 * (r[2] / 1.75 + 0.5))); // los de delante brillan más
+      const a = q.a * luz * llegada * (kd > 0 ? 1 - suave(limita((kd - q.d * 0.3) / 0.7)) : 1);
+      if (a < 0.02) continue;
+      sx[i] = x; sy[i] = y; prof[i] = r[2]; al[i] = a; orden[n++] = i;
+    }
+    const vista = orden.subarray(0, n).sort((a, b) => prof[a] - prof[b]);
+    cx.clearRect(0, 0, W, H);
+    const base = Math.max(1.3, lado / 170);
+    for (const i of vista) {
+      const q = P[i], c = q.c, s = base * (q.borde ? 1.2 : 1) * (0.7 + 0.4 * (prof[i] / 1.75 + 0.5));
+      cx.globalAlpha = al[i];
+      cx.fillStyle = claro ? `rgb(${c[0] * 0.42 + 14 | 0},${c[1] * 0.42 + 34 | 0},${c[2] * 0.42 + 110 | 0})` : `rgb(${c[0]},${c[1]},${c[2]})`;
+      cx.fillRect(sx[i] - s / 2, sy[i] - s / 2, s, s);
+    }
+    cx.globalAlpha = 1;
+    return !fuera && kd < 1; // al quedar el logo ya no hace falta dibujar
+  };
+  const bucle = (t) => {
+    pedido = false;
+    if (t0 === null || !W) return;
+    if (dibujar(t)) pedir();
+  };
+  function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(bucle); } }
+  tam();
 })();
