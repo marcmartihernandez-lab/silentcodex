@@ -268,7 +268,7 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
     rP.addEventListener("input", calc); rT.addEventListener("input", calc); calc();
   }
 
-  // MAPA DE ESPAÑA con zoom: Almería, Huelva y A Coruña unidas al resto del país
+  // MAPA DE ESPAÑA con zoom: Almería, Huelva, A Coruña y Barcelona unidas al resto del país
   const mapa = $(".mapa-zonas");
   if (mapa && typeof MAPA_IBERIA !== "undefined") {
     const COS = Math.cos(40 * Math.PI / 180), LON0 = -3.7, LAT0 = 40;
@@ -286,11 +286,11 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
     const canarias = [geo(-18.3, 29.5), geo(-13.3, 27.5)];
 
     const sitio = (n, la, lo, extra) => ({ n, p: geo(lo, la), ...extra });
-    const bases = [sitio("Aguadulce · Almería", 36.81, -2.57, { lx: 1, ly: 1 }), sitio("Huelva", 37.26, -6.95, { lx: -1, ly: 1 }), sitio("A Coruña", 43.36, -8.41, { lx: -1, ly: -1 })];
-    const destinos = [sitio("Madrid", 40.42, -3.70), sitio("Barcelona", 41.39, 2.17), sitio("Valencia", 39.47, -0.38), sitio("Sevilla", 37.39, -5.98),
+    const bases = [sitio("Aguadulce · Almería", 36.81, -2.57, { lx: 1, ly: 1 }), sitio("Huelva", 37.26, -6.95, { lx: -1, ly: 1 }), sitio("A Coruña", 43.36, -8.41, { lx: -1, ly: -1 }), sitio("Barcelona", 41.39, 2.17, { lx: -1, ly: -1 })];
+    const destinos = [sitio("Madrid", 40.42, -3.70), sitio("Valencia", 39.47, -0.38), sitio("Sevilla", 37.39, -5.98),
       sitio("Bilbao", 43.26, -2.93), sitio("Málaga", 36.72, -4.42), sitio("Zaragoza", 41.65, -0.88), sitio("Palma", 39.57, 2.65),
       sitio("Murcia", 37.98, -1.13), sitio("Oviedo", 43.36, -5.85), sitio("Valladolid", 41.65, -4.72), sitio("Las Palmas", 28.12, -15.43)];
-    const arcos = destinos.map((d, i) => [bases[[1, 0, 0, 1, 2, 0, 0, 0, 0, 2, 2, 1][i]].p, d.p]);
+    const arcos = destinos.map((d, i) => [bases[[1, 3, 1, 2, 0, 3, 3, 0, 2, 2, 1][i]].p, d.p]);
 
     // Vista: zoom y centro (en unidades del mapa), con animación suave hacia el objetivo
     const centroBase = [(x0 + x1) / 2, (y0 + y1) / 2];
@@ -395,7 +395,7 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
         if (vista.z >= 1.7) { cx.fillStyle = `rgba(200,210,235,${Math.min(0.85, (vista.z - 1.7) * 1.5)})`; cx.fillText(d.n.toUpperCase(), x + 7, y + 3); }
       });
 
-      // Nuestras tres ciudades
+      // Nuestras cuatro ciudades
       cx.font = "600 11px " + mono;
       bases.forEach((b, i) => {
         const [x, y] = aPantalla(b.p), pulso = quieto ? 0.4 : ((t / 1400 + i * 0.33) % 1);
@@ -451,7 +451,7 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
       [/llamad|telefon|recepcion/, "La recepcionista virtual coge las llamadas que no puedes atender: da citas, responde dudas y toma recados. Tu número no cambia y se presenta como asistente virtual."],
       [/video|instagram|tiktok|redes|youtube|canal/, "Hacemos vídeos cortos para Instagram y TikTok y canales de YouTube que publican solos. Partimos de tus fotos y lo revisa una persona antes de publicarse."],
       [/google|resena|ficha|maps/, "Con «Google al día» dejamos tu ficha completa, te damos una tarjeta con QR para pedir reseñas y respondemos todas las reseñas cada mes."],
-      [/donde|zona|ciudad|almeria|huelva|coruna|lejos|espana/, "Somos tres: en Almería (Aguadulce y Roquetas), Huelva y A Coruña. Trabajamos a distancia con toda España y, en esas zonas, también vamos en persona."],
+      [/donde|zona|ciudad|almeria|huelva|coruna|barcelona|lejos|espana/, "Estamos en Almería (Aguadulce y Roquetas), Huelva, A Coruña y Barcelona. Trabajamos a distancia con toda España y, en esas zonas, también vamos en persona."],
       [/permanencia|baja|contrato/, "No hay permanencia: las cuotas son mensuales y te das de baja cuando quieras."],
       [/\bia\b|inteligencia|robot|maquina/, "Usamos IA para trabajar más rápido, pero todo lo revisa una persona del equipo y nunca enseñamos como real algo que no lo es."],
       [/hola|buenas|hey/, "¡Hola! Pregúntame lo que quieras sobre webs, redes, Google o la recepcionista telefónica."],

@@ -50,7 +50,7 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 
 ## Normas
 
-- **Hablamos en plural:** somos un equipo de tres (Almería, Huelva y A Coruña). Nada de «yo hago».
+- **Hablamos en plural:** somos un equipo (Almería, Huelva, A Coruña y Barcelona). Nada de «yo hago».
 - **Estilo:** oscuro premium, fondo casi negro, un único acento azul `#7c9bff`. Las explicaciones están al principio de `estilo.css`.
 - **Si cambias `estilo.css` o `app.js`**, sube el número `?v=` con el que se enlazan en `index.html` (y en `privacidad.html`). Si no lo haces, los navegadores seguirán mostrando la versión vieja.
 - **Fotos:** en formato `.jpg`, de menos de 300 KB cada una. Si son de IA, que se diga en la página.
