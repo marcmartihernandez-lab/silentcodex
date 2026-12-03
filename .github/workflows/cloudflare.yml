@@ -41,6 +41,8 @@ jobs:
         run: |
           mkdir _site
           rsync -a --exclude .git --exclude .github --exclude _site --exclude README.md --exclude CLAUDE.md --exclude AGENTS.md ./ _site/
+          # La dirección antigua (silentcode.pages.dev) lleva a la nueva
+          echo '/* https://silentcodex.es/:splat 301' > _site/_redirects
 
       - name: Subir a Cloudflare Pages
         if: steps.token.outputs.hay == 'si'
