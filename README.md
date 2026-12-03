@@ -2,8 +2,8 @@
 
 La web pública de SilentCodex. Es HTML, CSS y JavaScript sin nada que instalar ni compilar.
 
-- **GitHub Pages:** https://marcmartihernandez-lab.github.io/silentcodex/
-- **Cloudflare Pages:** https://silentcode.pages.dev (durante los partidos, los bloqueos de LaLiga a veces la cortan en España)
+- **Dirección de la web:** https://silentcodex.es (GitHub Pages; el archivo `CNAME` la conecta, no lo borres)
+- **Copia en Cloudflare Pages:** https://silentcode.pages.dev (dirección antigua)
 
 ## Cómo se publica
 

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://silentcode.pages.dev/sitemap.xml
+Sitemap: https://silentcodex.es/sitemap.xml
