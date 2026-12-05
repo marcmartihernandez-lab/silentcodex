@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>Barbería Aurora · Ejemplo de Web Esencial de SilentCodex</title>
+<link rel="icon" href="../favicon.ico">
+<style>
+@font-face{font-family:"Instrument Serif";src:url(../fuentes/instrument-serif-italic.woff2) format("woff2");font-style:italic;font-display:swap}@font-face{font-family:"Instrument Serif";src:url(../fuentes/instrument-serif.woff2) format("woff2");font-display:swap}@font-face{font-family:"Instrument Sans";src:url(../fuentes/instrument-sans.woff2) format("woff2");font-weight:400 700;font-display:swap}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4efe5;color:#17241f;font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif}
+img{display:block;width:100%;height:100%;object-fit:cover}a{color:inherit}:focus-visible{outline:3px solid #b98532;outline-offset:3px}
+header{display:flex;align-items:center;gap:32px;padding:18px clamp(20px,4vw,56px);background:#f4efe5}
+header b{font:italic 400 30px/1 "Instrument Serif",serif;color:#14483a;margin-right:auto}header nav{display:flex;gap:26px}header nav a{text-decoration:none;font-weight:500}
+.b{display:inline-flex;align-items:center;min-height:46px;padding:0 22px;border-radius:8px;border:0;background:#14483a;color:#fff;text-decoration:none;font:600 16px/1 "Instrument Sans",sans-serif;cursor:pointer}.b:hover{background:#0d3429}.b.claro{background:#f4efe5;color:#14483a}
+.foto{position:relative;height:min(66vh,620px);min-height:440px;overflow:hidden}.foto::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(10,24,19,.82),rgba(10,24,19,0) 68%)}
+.foto div{position:absolute;z-index:1;left:clamp(20px,4vw,56px);bottom:40px;color:#fff;max-width:620px}.foto h1{font:400 clamp(44px,6vw,78px)/.98 "Instrument Serif",serif;margin:0 0 20px}
+.datos{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px;padding:34px clamp(20px,4vw,56px)}.datos h2{font:400 30px/1.1 "Instrument Serif",serif;margin:0 0 8px;color:#14483a}.datos p{margin:0}
+.servicios{display:grid;grid-template-columns:1fr 1.2fr;gap:56px;padding:56px clamp(20px,4vw,56px);background:#14483a;color:#f4efe5;align-items:center}.servicios h2,.cita h2{font:400 48px/1 "Instrument Serif",serif;margin:0 0 24px}
+ul{list-style:none;margin:0;padding:0}li{display:flex;justify-content:space-between;padding:13px 0;border-top:1px solid #ffffff30}.servicios img{aspect-ratio:3/2;border-radius:8px}
+.cita{padding:64px clamp(20px,4vw,56px)}form{display:grid;grid-template-columns:repeat(3,1fr) auto;gap:16px;align-items:end}label{display:grid;gap:6px;font-weight:500}input,select{height:46px;padding:0 12px;border:1px solid #17241f66;border-radius:8px;background:#fff;font:inherit;width:100%}#ok{margin:20px 0 0;font-weight:600}
+footer{padding:24px clamp(20px,4vw,56px);border-top:1px solid #17241f22;font-size:15px}
+@media(max-width:760px){header nav{display:none}header{gap:12px}header b{font-size:26px}.foto{height:500px}.datos,.servicios,form{grid-template-columns:1fr}.datos{gap:22px}.cita h2,.servicios h2{font-size:40px}}
+</style>
+</head>
+<body>
+<header><b>Barbería Aurora</b><nav aria-label="Secciones"><a href="#servicios">Servicios</a><a href="#datos">Horario</a></nav><a class="b" href="#cita">Pedir cita</a></header>
+<main>
+<section class="foto"><img src="interior.jpg" alt="Interior de la barbería, con dos sillones clásicos y espejos iluminados" width="1600" height="900" fetchpriority="high"><div><h1>Corte, barba y un buen rato.</h1><a class="b claro" href="#cita">Elegir día y hora</a></div></section>
+<section class="datos" id="datos"><div><h2>Ven cuando te vaya bien</h2><p>Reserva desde el móvil y te guardamos el sillón.</p></div><p><b>Horario</b><br>De martes a sábado<br>9:30 a 21:00</p><p><b>Dónde</b><br>Calle de ejemplo, 24<br>Tu ciudad</p></section>
+<section class="servicios" id="servicios"><div><h2>Servicios</h2><ul><li>Corte <span>30 min</span></li><li>Barba <span>20 min</span></li><li>Corte y barba <span>50 min</span></li><li>Afeitado a navaja <span>30 min</span></li></ul></div><img src="fachada.jpg" alt="Fachada verde de la barbería con el rótulo dorado" width="1600" height="900" loading="lazy"></section>
+<section class="cita" id="cita"><h2>Pide tu cita</h2><form id="f"><label>Nombre<input name="n" required maxlength="40" autocomplete="given-name"></label><label>Servicio<select name="s"><option>Corte</option><option>Barba</option><option>Corte y barba</option><option>Afeitado a navaja</option></select></label><label>Día<input type="date" name="d" required></label><button class="b">Reservar</button></form><p id="ok" role="status"></p></section>
+</main>
+<footer>Negocio de ejemplo, con el local creado por ordenador. <a href="../#webs">Volver a SilentCodex</a></footer>
+<script>document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();document.getElementById("ok").textContent="Reserva de prueba: "+e.target.n.value+", "+e.target.s.value.toLowerCase()+". En una web real le llegaría al negocio por WhatsApp."})</script>
+</body></html>

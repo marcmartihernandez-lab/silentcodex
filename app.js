@@ -445,9 +445,9 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
   if (chat && boton) {
     const wa = (txt) => (/^\d{9,15}$/.test(CONTACTO.whatsapp) ? "https://wa.me/" + CONTACTO.whatsapp + "?text=" + encodeURIComponent(txt) : "#contacto");
     const RESP = [
-      [/tarda|plazo|dias|rapido/, "Una web suele estar en uno o dos días desde que nos pasas fotos, precios y horario. Antes te enseñamos una muestra gratis con tu nombre."],
+      [/tarda|plazo|dias|rapido/, "Una Web Esencial suele estar en uno o dos días desde que nos pasas fotos, precios y horario. La Web Cine lleva más trabajo: te damos la fecha con el presupuesto."],
       [/precio|cuesta|cuanto|vale|tarifa|presupuesto/, "Cada negocio es distinto, así que te damos un presupuesto cerrado y sin compromiso. Antes de pagar nada te preparamos una muestra gratis con tu nombre."],
-      [/web|pagina|reserva/, "Hacemos webs rápidas en el móvil, con reservas que te llegan al WhatsApp o al calendario. Suelen estar en uno o dos días desde que nos pasas fotos y precios."],
+      [/web|pagina|reserva/, "Hacemos dos clases de web. La Web Cine recrea tu local y el cliente lo recorre al deslizar. La Web Esencial es más sencilla: fotos, horario y reservas. En las dos, las reservas te llegan al WhatsApp o al calendario."],
       [/llamad|telefon|recepcion/, "La recepcionista virtual coge las llamadas que no puedes atender: da citas, responde dudas y toma recados. Tu número no cambia y se presenta como asistente virtual."],
       [/video|instagram|tiktok|redes|youtube|canal/, "Hacemos vídeos cortos para Instagram y TikTok y canales de YouTube que publican solos. Partimos de tus fotos y lo revisa una persona antes de publicarse."],
       [/google|resena|ficha|maps/, "Con «Google al día» dejamos tu ficha completa, te damos una tarjeta con QR para pedir reseñas y respondemos todas las reseñas cada mes."],
@@ -809,4 +809,21 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
   };
   function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(bucle); } }
   tam();
+})();
+
+// ===== v10 (2026-12-05): vídeo de la Web Cine =====
+// Se reproduce sin sonido cuando está a la vista y se para al salir. En vertical carga la versión de móvil.
+(() => {
+  const v = document.querySelector("#pelicula");
+  if (!v) return;
+  const mandos = document.querySelector(".mandos"), pausa = document.querySelector("#peli-pausa"), sonido = document.querySelector("#peli-sonido");
+  if (matchMedia("(max-width: 700px) and (orientation: portrait)").matches) { v.poster = v.dataset.cartel; v.src = v.dataset.movil; v.width = 720; v.height = 1280; }
+  v.controls = false; mandos.hidden = false;
+  let parada = document.documentElement.classList.contains("quieto"); // la persona la ha parado
+  const textos = () => { pausa.textContent = v.paused ? "Reproducir" : "Pausar"; sonido.textContent = v.muted ? "Ver con sonido" : "Quitar sonido"; };
+  const play = () => v.play().catch(() => {});
+  ["play", "pause", "volumechange"].forEach((e) => v.addEventListener(e, textos)); textos();
+  pausa.addEventListener("click", () => { parada = !v.paused; if (parada) v.pause(); else play(); });
+  sonido.addEventListener("click", () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; parada = false; play(); } });
+  if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!parada) play(); }, { threshold: [0, .3] }).observe(v);
 })();

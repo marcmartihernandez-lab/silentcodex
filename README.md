@@ -44,6 +44,8 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 | `mapa.js` | El contorno de España y Portugal para el mapa de «Dónde estamos» (Natural Earth, dominio público) |
 | `app.js` | WhatsApp y correo de contacto, la reserva de prueba, el comparador antes/después y las animaciones |
 | `privacidad.html` | La página de privacidad |
+| `video/` | El recorrido de la Web Cine: uno para ordenador y otro para móvil |
+| `ejemplo-esencial/` | Ejemplo de Web Esencial, con un negocio inventado |
 | `img/` | Fotos (de ejemplo, hechas con IA) |
 | `fuentes/` | Tipografías (alojadas aquí: la web no llama a ningún servidor de fuera) |
 | `.github/workflows/cloudflare.yml` | La publicación automática en Cloudflare |
@@ -51,6 +53,7 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 ## Normas
 
 - **Hablamos en plural:** somos un equipo (Almería, Huelva, A Coruña y Barcelona). Nada de «yo hago».
+- **Vendemos dos clases de web:** la **Web Cine** (la principal y más cara: el local recreado por ordenador, que se recorre al deslizar) y la **Web Esencial** (la sencilla: fotos, horario y reservas).
 - **Estilo:** oscuro premium, fondo casi negro, un único acento azul `#7c9bff`. Las explicaciones están al principio de `estilo.css`.
 - **Si cambias `estilo.css` o `app.js`**, sube el número `?v=` con el que se enlazan en `index.html` (y en `privacidad.html`). Si no lo haces, los navegadores seguirán mostrando la versión vieja.
 - **Fotos:** en formato `.jpg`, de menos de 300 KB cada una. Si son de IA, que se diga en la página.

@@ -24,7 +24,7 @@
 <link rel="icon" href="icono.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fuentes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=12">
+<link rel="stylesheet" href="estilo.css?v=13">
 <script>try{var t=new URLSearchParams(location.search).get("tema")||localStorage.getItem("silentcodex-tema");if(t==="claro")document.documentElement.dataset.tema="claro"}catch(e){}</script>
 <script>document.documentElement.classList.add("js"); if (/[?&]quieto=1/.test(location.search)) document.documentElement.classList.add("quieto"); try { if (!/[?&]quieto=1/.test(location.search) && (/[?&]intro=1/.test(location.search) || !sessionStorage.getItem("silentcodex-intro"))) document.documentElement.classList.add("intro") } catch (e) {}</script>
 <script type="application/ld+json">
@@ -54,7 +54,8 @@
     "@type": "OfferCatalog",
     "name": "Servicios",
     "itemListElement": [
-      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web con reservas para negocios" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Cine: web con recorrido en 3D por el negocio" } },
+      { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Esencial con reservas para negocios" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Ficha de Google al día" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Asistente con IA para atender clientes" } },
       { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Recepcionista telefónica con IA" } },
@@ -86,6 +87,7 @@
   <div class="capsula">
     <a class="marca" href="#inicio" aria-label="SilentCodex, inicio"><img src="img/logo-silentcodex.webp" alt="" width="30" height="30"><span class="logo-nombre" aria-hidden="true"><span>Silent</span><span>Codex</span></span></a>
     <nav aria-label="Secciones">
+      <a href="#recorrido">Web Cine</a>
       <a href="#servicios">Servicios</a>
       <a href="#antes-despues">Antes y después</a>
       <a href="#demo">Pruébalo</a>
@@ -168,15 +170,47 @@
 
 <div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
 
+<section class="recorrido" id="recorrido" aria-labelledby="recorrido-titulo">
+  <div class="ancho recorrido-texto aparece">
+    <h2 id="recorrido-titulo">Una web que se recorre como una película</h2>
+    <p>Recreamos tu local por ordenador y el cliente entra en él. En el vídeo avanza solo; en tu web, lo mueve cada persona con el dedo.</p>
+  </div>
+  <figure class="pantalla">
+    <video id="pelicula" controls muted loop playsinline preload="none" width="1600" height="900" poster="img/recorrido.jpg" src="video/recorrido.mp4" data-movil="video/recorrido-movil.mp4" data-cartel="img/recorrido-movil.jpg" aria-label="Recorrido por una barbería de ejemplo durante una noche: llamadas, reservas y dudas que se atienden solas"></video>
+    <div class="mandos" hidden>
+      <button type="button" id="peli-pausa">Pausar</button>
+      <button type="button" id="peli-sonido">Ver con sonido</button>
+    </div>
+  </figure>
+  <div class="ancho recorrido-pie">
+    <a class="boton" href="#contacto" data-wa="Hola, quiero una Web Cine para mi negocio. Se llama: ">Quiero una así para mi negocio</a>
+    <a class="enlace" href="#webs">Comparar las dos webs</a>
+    <p class="aclaracion">Barbería de ejemplo creada por ordenador.</p>
+  </div>
+</section>
+
 <section class="servicios" id="servicios">
   <div class="ancho">
     <h2 class="aparece">Tres cosas que hacemos, y tres más que suelen pedirnos después</h2>
 
-    <div class="grupo aparece"><h3>Webs para negocios</h3><span class="mono">01 · A medida</span></div>
-    <article class="servicio aparece">
-      <div class="servicio-texto">
-        <h4>Webs para negocios, con reservas</h4>
-        <p>Una página rápida y clara en el móvil, que es donde te buscan. El cliente ve qué haces, cuánto cuesta y dónde estás, y reserva sin llamarte.</p>
+    <div class="grupo aparece" id="webs"><h3>Webs para negocios</h3><span class="mono">01 · Dos clases</span></div>
+    <div class="clases">
+      <article class="clase cine aparece">
+        <a class="marco" href="#recorrido" aria-label="Ver el vídeo de la Web Cine"><img src="img/web-cine.jpg" alt="Web Cine de una barbería de ejemplo: la fachada de noche, con el nombre en el rótulo y el interior encendido" width="1280" height="800" loading="lazy"></a>
+        <h4>Web Cine</h4>
+        <p>Para que te recuerden. El cliente entra en tu local y lo recorre hasta la reserva.</p>
+        <ul class="lista">
+          <li>Tu local recreado por ordenador, con tu nombre en el rótulo</li>
+          <li>Una cámara que avanza al deslizar, en el móvil y en el ordenador</li>
+          <li>Todo lo que lleva la Web Esencial</li>
+        </ul>
+        <p class="precio"><b>A medida</b>, con la fecha de entrega en el presupuesto</p>
+        <a class="boton" href="#contacto" data-wa="Hola, quiero información sobre la Web Cine.">Pedir una Web Cine</a>
+      </article>
+      <article class="clase aparece">
+        <a class="marco" href="ejemplo-esencial/"><img src="img/web-esencial.jpg" alt="Web Esencial de la misma barbería de ejemplo: foto del interior, horario, dirección y botón para pedir cita" width="1280" height="800" loading="lazy"></a>
+        <h4>Web Esencial</h4>
+        <p>Para que te encuentren y reserven. Clara, rápida y con tus fotos.</p>
         <ul class="lista">
           <li>Reservas que llegan a tu WhatsApp o a tu Google Calendar</li>
           <li>Mapa, horario, servicios y precios siempre al día</li>
@@ -184,9 +218,9 @@
           <li>Lista en uno o dos días desde que nos pasas fotos y precios</li>
         </ul>
         <p class="precio"><b>A medida</b>, según el proyecto</p>
-      </div>
-      <div class="marco"><img src="img/peluqueria.jpg" alt="Interior de una peluquería con luz cálida, imagen de ejemplo generada con IA" width="1344" height="768" loading="lazy"></div>
-    </article>
+        <div class="acciones-clase"><a class="boton secundario" href="#contacto" data-wa="Hola, quiero información sobre la Web Esencial.">Pedir una Web Esencial</a><a class="enlace" href="ejemplo-esencial/">Abrir el ejemplo</a></div>
+      </article>
+    </div>
 
     <div class="grupo aparece"><h3>Contenido para redes</h3><span class="mono">02 · 9:16</span></div>
     <article class="servicio redes aparece">
@@ -332,7 +366,8 @@
       <table>
         <thead><tr><th scope="col">Servicio</th><th scope="col">Qué incluye</th><th scope="col">Precio</th></tr></thead>
         <tbody>
-          <tr><th scope="row">Web con reservas</th><td>Web, dominio, alojamiento, reservas y cambios cuando quieras</td><td>A medida</td></tr>
+          <tr><th scope="row">Web Cine</th><td>Tu local recreado por ordenador, que se recorre al deslizar, y todo lo de la Web Esencial</td><td>A medida</td></tr>
+          <tr><th scope="row">Web Esencial</th><td>Web, dominio, alojamiento, reservas y cambios cuando quieras</td><td>A medida</td></tr>
           <tr><th scope="row">Contenido para redes</th><td>Vídeos listos para Instagram y TikTok, con sus textos</td><td>A medida</td></tr>
           <tr><th scope="row">Canal de YouTube automatizado</th><td>Guion, voz, imágenes, montaje, miniatura y publicación</td><td>A medida</td></tr>
           <tr><th scope="row">Google al día</th><td>Ficha completa, tarjeta QR y respuesta a las reseñas</td><td>A medida</td></tr>
@@ -351,7 +386,7 @@
   <ol>
     <li class="aparece"><h3>Nos escribes</h3><p>Nos cuentas qué negocio tienes y qué te gustaría mejorar. Sin compromiso.</p></li>
     <li class="aparece"><h3>Te enseñamos una muestra</h3><p>Preparamos gratis un ejemplo con tu nombre: una web de prueba o un vídeo. Así decides viendo lo tuyo, no un catálogo.</p></li>
-    <li class="aparece"><h3>Lo dejamos funcionando</h3><p>Si te convence, nos pasas fotos, precios y horario y lo terminamos. Una web suele estar en uno o dos días.</p></li>
+    <li class="aparece"><h3>Lo dejamos funcionando</h3><p>Si te convence, nos pasas fotos, precios y horario y lo terminamos. Una Web Esencial suele estar en uno o dos días.</p></li>
     <li class="aparece"><h3>Nos encargamos cada mes</h3><p>Cambios, vídeos nuevos, reseñas. Tú nos avisas por WhatsApp y nosotros lo hacemos.</p></li>
   </ol>
 </section>
@@ -423,6 +458,6 @@
 </div>
 
 <script src="mapa.js?v=1" defer></script>
-<script src="app.js?v=12" defer></script>
+<script src="app.js?v=13" defer></script>
 </body>
 </html>

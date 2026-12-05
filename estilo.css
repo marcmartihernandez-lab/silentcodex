@@ -631,3 +631,33 @@ html[data-tema="claro"] .contacto h2 { background-image: linear-gradient(180deg,
 /* Al entrar: el logo crece y se desvanece, y aparece la web */
 .js.listo #entrada .escultura-logo { transform: translate(-50%, -50%) scale(1.5); opacity: 0; filter: blur(6px); transition: transform .8s var(--ease), opacity .6s, filter .6s; }
 .js.listo #entrada .palabra-fondo { opacity: 0; transition: opacity .5s; }
+
+/* ===== v10 (2026-12-05): vídeo de la Web Cine y las dos clases de web ===== */
+/* El vídeo es el protagonista: casi todo el ancho. La Web Cine ocupa más que la Esencial porque es la principal. */
+.recorrido { padding: 110px 0 60px; }
+.recorrido-texto { display: grid; grid-template-columns: 1.2fr 1fr; gap: 30px 60px; align-items: end; margin-bottom: 40px; }
+.recorrido-texto p { color: var(--suave); max-width: 46ch; }
+.pantalla { position: relative; margin: 0 auto; width: min(1440px, 100% - 40px, (100svh - 120px) * 16 / 9); }
+.pantalla video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radio); background: #0a0a0b; }
+.mandos { position: absolute; left: 18px; bottom: 18px; display: flex; gap: 8px; }
+.mandos[hidden] { display: none; }
+.mandos button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 999px; background: rgba(10, 10, 11, .82); color: #f5f5f7; font: 600 .92rem/1 var(--sans); cursor: pointer; }
+.mandos button:hover { background: #f5f5f7; color: #0a0a0b; }
+.recorrido-pie { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; margin-top: 28px; }
+.recorrido-pie .aclaracion { margin-left: auto; color: var(--suave); }
+#webs { scroll-margin-top: 110px; }
+.clases { display: grid; grid-template-columns: 1.35fr 1fr; gap: 56px; align-items: start; }
+.clase { display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.clase .marco { display: block; width: 100%; margin-bottom: 8px; }
+.clase .marco img { width: 100%; }
+.clase > p:not(.precio) { color: var(--suave); }
+.clase.cine h4 { font-size: clamp(2rem, 3.6vw, 2.9rem); }
+.clase .precio { align-self: stretch; }
+.acciones-clase { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 24px; }
+@media (max-width: 980px) { .clases, .recorrido-texto { grid-template-columns: 1fr; } .recorrido-texto { gap: 18px; } }
+@media (max-width: 700px) { .recorrido { padding: 72px 0 40px; } .recorrido-pie .aclaracion { margin-left: 0; } }
+@media (max-width: 700px) and (orientation: portrait) {
+  .pantalla { width: min(100% - 24px, (100svh - 90px) * 9 / 16); }
+  .js .pantalla video { aspect-ratio: 9 / 16; }
+  .mandos { left: 12px; bottom: 12px; }
+}
