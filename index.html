@@ -2,6 +2,9 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
+<!-- Seguridad (explicado en README.md): el navegador solo carga y ejecuta archivos de esta misma web. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SilentCodex · Webs con reservas, Google, asistentes con IA y vídeos para negocios de toda España</title>
 <meta name="description" content="SilentCodex (antes SilentCode) es un equipo repartido entre Almería, Huelva, A Coruña y Barcelona que hace webs con reservas, fichas de Google, asistentes y recepcionistas con IA, vídeos para Instagram y TikTok y canales de YouTube para negocios de toda España. Muestra gratis antes de pagar.">
@@ -24,9 +27,8 @@
 <link rel="icon" href="icono.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fuentes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=13">
-<script>try{var t=new URLSearchParams(location.search).get("tema")||localStorage.getItem("silentcodex-tema");if(t==="claro")document.documentElement.dataset.tema="claro"}catch(e){}</script>
-<script>document.documentElement.classList.add("js"); if (/[?&]quieto=1/.test(location.search)) document.documentElement.classList.add("quieto"); try { if (!/[?&]quieto=1/.test(location.search) && (/[?&]intro=1/.test(location.search) || !sessionStorage.getItem("silentcodex-intro"))) document.documentElement.classList.add("intro") } catch (e) {}</script>
+<link rel="stylesheet" href="estilo.css?v=14">
+<script src="inicio.js?v=1"></script>
 <script type="application/ld+json">
 [
 {
@@ -158,10 +160,10 @@
   <div class="jornada" aria-hidden="true">
     <span class="mono">00:00</span>
     <div class="jornada-pista">
-      <i class="evento" style="--h:9.2"></i>
-      <i class="evento" style="--h:13.5"></i>
-      <i class="evento" style="--h:21.2"></i>
-      <i class="evento destacado" style="--h:23.68"></i>
+      <i class="evento"></i>
+      <i class="evento"></i>
+      <i class="evento"></i>
+      <i class="evento destacado"></i>
       <i class="cabezal"></i>
     </div>
     <span class="mono">23:59</span>
@@ -288,7 +290,7 @@
     <h2 class="aparece">El mismo sitio, otro negocio</h2>
     <p class="entrada-seccion aparece">Arrastra la barra y mira el cambio: del pulpo en la tabla de la cocina al plato servido en la mesa, del local vacío al local lleno. Es el tipo de antes y después que preparamos para tu web y tus redes, y el que buscamos que pase en tu negocio.</p>
     <div class="comparadores">
-      <figure class="comparador aparece" style="--pos:50%">
+      <figure class="comparador aparece">
         <img src="img/plato.jpg?v=2" alt="Después: plato de pulpo a la gallega con patatas, servido en la mesa con pan y vino" width="1536" height="1024" loading="lazy">
         <div class="comparador-antes"><img src="img/plato_antes.jpg?v=2" alt="Antes: un cocinero cortando el pulpo y las patatas en la tabla de la cocina" width="1536" height="1024" loading="lazy"></div>
         <span class="comparador-etiqueta izq">Antes</span><span class="comparador-etiqueta der">Después</span>
@@ -296,7 +298,7 @@
         <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Comparar antes y después del plato">
         <figcaption>De la cocina a tu mesa</figcaption>
       </figure>
-      <figure class="comparador aparece" style="--pos:50%">
+      <figure class="comparador aparece">
         <img src="img/local.jpg?v=2" alt="Después: bar de tapas lleno de clientes comiendo y brindando" width="1536" height="1024" loading="lazy">
         <div class="comparador-antes"><img src="img/local_antes.jpg?v=2" alt="Antes: el mismo bar de tapas con todas las mesas vacías" width="1536" height="1024" loading="lazy"></div>
         <span class="comparador-etiqueta izq">Antes</span><span class="comparador-etiqueta der">Después</span>
@@ -458,6 +460,6 @@
 </div>
 
 <script src="mapa.js?v=1" defer></script>
-<script src="app.js?v=13" defer></script>
+<script src="app.js?v=14" defer></script>
 </body>
 </html>

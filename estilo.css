@@ -173,6 +173,11 @@ p { margin: 0; }
 }
 .evento { position: absolute; top: 50%; left: calc(var(--h) / 24 * 100%); width: 7px; height: 7px; margin: -3.5px 0 0 -3.5px; border-radius: 50%; background: var(--suave); }
 .evento.destacado { background: var(--acento); box-shadow: 0 0 0 4px rgba(124, 155, 255, .2); }
+/* Hora de cada evento (aquí y no en el HTML: la web no admite estilos escritos dentro del HTML) */
+.evento:nth-child(1) { --h: 9.2; }
+.evento:nth-child(2) { --h: 13.5; }
+.evento:nth-child(3) { --h: 21.2; }
+.evento:nth-child(4) { --h: 23.68; }
 .cabezal { position: absolute; top: -8px; bottom: -8px; left: calc(var(--avance, .1) * 100%); width: 2px; background: var(--texto); border-radius: 2px; transition: left .15s linear; }
 .cabezal::before { content: ""; position: absolute; top: -6px; left: -5px; border: 6px solid transparent; border-top-color: var(--texto); }
 
@@ -256,6 +261,7 @@ p { margin: 0; }
 .comparadores { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
 .comparador { position: relative; margin: 0; border-radius: var(--radio); overflow: hidden; box-shadow: var(--sombra); aspect-ratio: 3 / 2; user-select: none; -webkit-user-select: none; touch-action: pan-y; }
 .comparador img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.comparador { --pos: 50%; }
 .comparador-antes { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
 .comparador-tirador { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 18px rgba(0, 0, 0, .5); pointer-events: none; }
 .comparador-tirador::after {

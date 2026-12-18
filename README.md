@@ -41,6 +41,8 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 |---|---|
 | `index.html` | La página principal: textos, secciones y datos para Google |
 | `estilo.css` | Todo el diseño |
+| `inicio.js` | Lo primero que se ejecuta: modo claro/oscuro y pantalla de entrada |
+| `_config.yml` | Le dice a GitHub qué archivos no debe publicar en la web (estas guías) |
 | `mapa.js` | El contorno de España y Portugal para el mapa de «Dónde estamos» (Natural Earth, dominio público) |
 | `app.js` | WhatsApp y correo de contacto, la reserva de prueba, el comparador antes/después y las animaciones |
 | `privacidad.html` | La página de privacidad |
@@ -60,3 +62,14 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 - **Nunca subas** contraseñas, claves, tokens ni datos de clientes. **El repositorio es público.**
 - **No pongas** maquetas con el nombre de negocios reales sin su permiso.
 - Esta web no usa cookies ni analítica. Si alguna vez se añaden, hay que cambiar `privacidad.html`.
+
+## Seguridad
+
+La web lleva una «Content-Security-Policy» (la etiqueta `<meta http-equiv=…>` del principio de cada página). Con ella el navegador solo carga archivos de esta misma web y no ejecuta nada más, aunque alguien consiguiera colar código. Por eso:
+
+- **Nada de JavaScript ni estilos dentro del HTML** (`<script>…</script>`, `onclick=`, `<style>`, `style=`): no funcionarían. Van en los archivos `.js` y `.css`. Desde JavaScript sí se puede usar `elemento.style`.
+- **Nada de `innerHTML`**: está bloqueado. Se usa `textContent` y `createElement`.
+- **Nada de fuera** (tipografías de Google, mapas, analítica, vídeos de YouTube…) sin añadir antes su dirección a esa etiqueta y revisar `privacidad.html`.
+- **Página nueva:** copia las dos etiquetas de seguridad de `privacidad.html`.
+- Si algo no se ve después de un cambio, abre la consola del navegador (F12): ahí sale qué se ha bloqueado.
+- **Verificación en dos pasos obligatoria** en GitHub para todo el que pueda publicar: quien entre en una de nuestras cuentas puede cambiar la web.

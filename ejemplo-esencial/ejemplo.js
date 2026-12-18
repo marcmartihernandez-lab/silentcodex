@@ -1,0 +1,1 @@
+document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();document.getElementById("ok").textContent="Reserva de prueba: "+e.target.n.value+", "+e.target.s.value.toLowerCase()+". En una web real le llegaría al negocio por WhatsApp."})

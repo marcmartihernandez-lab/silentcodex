@@ -243,8 +243,12 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
       ["16:22", "Recado tomado: «llamadme para el presupuesto»", 0],
       ["10:15", "Ficha de Google actualizada con el horario de festivos", 1],
     ];
-    const html = cosas.map(([h, txt, v]) => `<span><i${v ? ' class="v"' : ""}></i><time>${h}</time>${txt}</span>`).join("");
-    cinta.innerHTML = html + html;
+    cosas.concat(cosas).forEach(([h, txt, v]) => { // dos veces seguidas, para que la cinta no tenga final
+      const s = document.createElement("span"), i = document.createElement("i"), hora = document.createElement("time");
+      if (v) i.className = "v";
+      hora.textContent = h;
+      s.append(i, hora, txt); cinta.append(s);
+    });
   }
 
   // CALCULADORA de clientes perdidos
@@ -477,7 +481,9 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
       chat.hidden = !si; boton.setAttribute("aria-expanded", si);
       if (si && !msgs.children.length) {
         decir("Hola, soy un asistente de ejemplo: así sería el de tu negocio, con tus precios y horarios. ¿Qué quieres saber?", "bot");
-        $("#chat-sug").innerHTML = ["¿Cuánto cuesta?", "¿Cuánto tarda una web?", "La recepcionista", "¿Dónde estáis?"].map((s) => `<button type="button">${s}</button>`).join("");
+        ["¿Cuánto cuesta?", "¿Cuánto tarda una web?", "La recepcionista", "¿Dónde estáis?"].forEach((s) => {
+          const b = document.createElement("button"); b.type = "button"; b.textContent = s; $("#chat-sug").append(b);
+        });
       }
       if (si) $("#chat-txt").focus();
     };

@@ -1,0 +1,5 @@
+# GitHub Pages: guías del equipo que no deben salir en silentcodex.es
+exclude:
+  - README.md
+  - CLAUDE.md
+  - AGENTS.md
