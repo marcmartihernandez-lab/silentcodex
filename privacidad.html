@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <!-- Seguridad (explicado en README.md): el navegador solo carga y ejecuta archivos de esta misma web. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://silentcodex-contador.pages.dev; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Privacidad · SilentCodex</title>
-<meta name="description" content="Qué datos trata la web de SilentCodex: ninguno. Sin cookies, sin analítica y sin formularios que envíen información.">
+<meta name="description" content="Qué datos trata la web de SilentCodex. Sin cookies, sin publicidad y sin formularios que envíen información: solo un recuento anónimo de visitas.">
 <link rel="canonical" href="https://silentcodex.es/privacidad">
 <meta name="theme-color" content="#0a0a0b">
 <link rel="icon" href="favicon.ico" sizes="48x48">
@@ -24,9 +24,11 @@
 </header>
 <main class="ancho texto">
   <h1>Privacidad</h1>
-  <p>Esta web está hecha para informar de los servicios de SilentCodex y no recoge datos de quien la visita.</p>
+  <p>Esta web está hecha para informar de los servicios de SilentCodex y no recoge datos que permitan saber quién la visita.</p>
   <h2>Cookies y seguimiento</h2>
-  <p>No se usan cookies, ni herramientas de analítica, ni píxeles de publicidad. Las tipografías y las imágenes se sirven desde esta misma web, sin llamar a servidores de terceros.</p>
+  <p>No se usan cookies, ni píxeles de publicidad, ni herramientas de analítica de otras empresas. Las tipografías y las imágenes se sirven desde esta misma web.</p>
+  <h2>Recuento de visitas</h2>
+  <p>Contamos cuántas veces se abre la web con un contador propio, alojado en nuestra cuenta de Cloudflare. De cada visita se apunta la fecha y la hora, la página, la web desde la que se llega (solo el dominio, por ejemplo google.com), si es móvil u ordenador y el país. No guardamos la dirección IP ni nada que permita saber quién eres o reconocerte si vuelves.</p>
   <h2>El formulario de prueba</h2>
   <p>El formulario «Pruébalo: haz una reserva» es una demostración. Lo que escribas se muestra en tu pantalla y no se envía ni se guarda en ningún sitio.</p>
   <h2>Si nos escribes</h2>
@@ -40,5 +42,6 @@
     <p><a href="./">Volver al inicio</a></p>
   </div>
 </footer>
+<script src="contador.js?v=1" defer></script>
 </body>
 </html>

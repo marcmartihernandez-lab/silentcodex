@@ -45,6 +45,7 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 | `_config.yml` | Le dice a GitHub qué archivos no debe publicar en la web (estas guías) |
 | `mapa.js` | El contorno de España y Portugal para el mapa de «Dónde estamos» (Natural Earth, dominio público) |
 | `app.js` | WhatsApp y correo de contacto, la reserva de prueba, el comparador antes/después y las animaciones |
+| `contador.js` | El contador de visitas propio: avisa a silentcodex-contador.pages.dev cada vez que se abre una página |
 | `privacidad.html` | La página de privacidad |
 | `video/` | El recorrido de la Web Cine: uno para ordenador y otro para móvil |
 | `ejemplo-esencial/` | Ejemplo de Web Esencial, con un negocio inventado |
@@ -61,11 +62,12 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 - **Fotos:** en formato `.jpg`, de menos de 300 KB cada una. Si son de IA, que se diga en la página.
 - **Nunca subas** contraseñas, claves, tokens ni datos de clientes. **El repositorio es público.**
 - **No pongas** maquetas con el nombre de negocios reales sin su permiso.
-- Esta web no usa cookies ni analítica. Si alguna vez se añaden, hay que cambiar `privacidad.html`.
+- Esta web no usa cookies ni analítica de otras empresas. Solo tiene un contador de visitas propio (`contador.js`), sin IP. Si se cambia lo que apunta o se añade otra cosa, hay que cambiar `privacidad.html`.
+- **Para que no cuenten tus visitas**, abre una vez https://silentcodex.es/?yo=1 en cada navegador que uses.
 
 ## Seguridad
 
-La web lleva una «Content-Security-Policy» (la etiqueta `<meta http-equiv=…>` del principio de cada página). Con ella el navegador solo carga archivos de esta misma web y no ejecuta nada más, aunque alguien consiguiera colar código. Por eso:
+La web lleva una «Content-Security-Policy» (la etiqueta `<meta http-equiv=…>` del principio de cada página). Con ella el navegador solo carga archivos de esta misma web, solo puede enviar datos a nuestro contador de visitas y no ejecuta nada más, aunque alguien consiguiera colar código. Por eso:
 
 - **Nada de JavaScript ni estilos dentro del HTML** (`<script>…</script>`, `onclick=`, `<style>`, `style=`): no funcionarían. Van en los archivos `.js` y `.css`. Desde JavaScript sí se puede usar `elemento.style`.
 - **Nada de `innerHTML`**: está bloqueado. Se usa `textContent` y `createElement`.

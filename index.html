@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <!-- Seguridad (explicado en README.md): el navegador solo carga y ejecuta archivos de esta misma web. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; media-src 'self'; connect-src https://silentcodex-contador.pages.dev; object-src 'none'; base-uri 'none'; form-action 'none'; require-trusted-types-for 'script'; trusted-types 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>SilentCodex · Webs con reservas, Google, asistentes con IA y vídeos para negocios de toda España</title>
@@ -447,7 +447,7 @@
   <div class="marca-gigante" aria-hidden="true"><p><span>Silent</span><span>Codex</span></p></div>
   <div class="ancho fila-pie">
     <div><b>SilentCodex</b><span>Equipo en Almería, Huelva, A Coruña y Barcelona · Trabajamos para toda España</span></div>
-    <p><a href="privacidad.html">Privacidad</a> · Esta web no usa cookies ni guarda tus datos.</p>
+    <p><a href="privacidad.html">Privacidad</a> · Esta web no usa cookies. Solo cuenta las visitas, sin saber quién eres.</p>
   </div>
 </footer>
 
@@ -461,5 +461,6 @@
 
 <script src="mapa.js?v=1" defer></script>
 <script src="app.js?v=14" defer></script>
+<script src="contador.js?v=1" defer></script>
 </body>
 </html>
