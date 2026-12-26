@@ -47,9 +47,11 @@ Si usáis Claude Code o Codex, basta con abrir la carpeta y pedirle el cambio. L
 | `app.js` | WhatsApp y correo de contacto, la reserva de prueba, el comparador antes/después y las animaciones |
 | `contador.js` | El contador de visitas propio: avisa a silentcodex-contador.pages.dev cada vez que se abre una página |
 | `privacidad.html` | La página de privacidad |
-| `video/` | El recorrido de la Web Cine: uno para ordenador y otro para móvil |
+| `img/cubo/` | Los fotogramas del cubo de cristal que se abre en tres en «Servicios» |
+| `video/` | El recorrido de la Web Cine (ordenador y móvil) y los vídeos cortos: `reel_…` (redes), `faro` (YouTube) y `manana` (cierre) |
 | `ejemplo-esencial/` | Ejemplo de Web Esencial, con un negocio inventado |
 | `img/` | Fotos (de ejemplo, hechas con IA) |
+| `img/noche/` | Los fotogramas de «La noche», la película que avanza al deslizar: `d…` para pantallas anchas y `m…` para móvil. Hechos con Higgsfield |
 | `fuentes/` | Tipografías (alojadas aquí: la web no llama a ningún servidor de fuera) |
 | `.github/workflows/cloudflare.yml` | La publicación automática en Cloudflare |
 

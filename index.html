@@ -27,7 +27,7 @@
 <link rel="icon" href="icono.png" type="image/png" sizes="192x192">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fuentes/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilo.css?v=14">
+<link rel="stylesheet" href="estilo.css?v=17">
 <script src="inicio.js?v=1"></script>
 <script type="application/ld+json">
 [
@@ -119,58 +119,43 @@
     </div>
     <p class="nota-portada">Antes de pagar nada te preparamos una muestra gratis con el nombre de tu negocio.</p>
   </div>
-
-  <figure class="escena" aria-label="Ejemplo de lo que pasa en un negocio mientras está cerrado">
-    <div class="flota f-google" data-prof="18" aria-hidden="true">
-      <span class="mono">Google · ficha</span>
-      <b>Tu negocio</b>
-      <span class="verde">Abierto ahora · hasta las 21:00</span>
-      <span class="botones-ficha"><i>Llamar</i><i>Cómo llegar</i><i>Reservar</i></span>
-    </div>
-    <div class="flota f-llamada" data-prof="-14" aria-hidden="true">
-      <span class="mono">Llamada atendida · 21:12</span>
-      <b>Cita para mañana, 10:30</b>
-      <span>La recepcionista virtual la apunta en tu agenda.</span>
-    </div>
-    <div class="flota f-chat" data-prof="-22" aria-hidden="true">
-      <span class="mono">Asistente · web</span>
-      <span class="globo cliente">¿Abrís el domingo?</span>
-      <span class="globo">Sí, de 10:00 a 14:00. ¿Te reservo hora?</span>
-    </div>
-    <div class="flota f-agenda" data-prof="12" aria-hidden="true">
-      <span class="mono">Viernes</span>
-      <span class="hueco"><time>18:30</time> Marta · tinte</span>
-      <span class="hueco nuevo"><time>19:00</time> Laura · corte</span>
-    </div>
-
-    <div class="movil" data-prof="6">
-      <div class="movil-barra"><b>Tu negocio</b><span>WhatsApp</span></div>
-      <div class="burbuja">
-        <b>Nueva reserva desde la web</b>
-        <span>Laura</span>
-        <span>600 000 000</span>
-        <span>Corte y peinado</span>
-        <span>viernes, 19:00</span>
-        <time>23:41</time>
-      </div>
-    </div>
-    <figcaption>Una clienta reserva a las 23:41, con la persiana bajada. Por la mañana ya lo tienes en el móvil. <span class="mono">Ejemplo</span></figcaption>
-  </figure>
-
-  <div class="jornada" aria-hidden="true">
-    <span class="mono">00:00</span>
-    <div class="jornada-pista">
-      <i class="evento"></i>
-      <i class="evento"></i>
-      <i class="evento"></i>
-      <i class="evento destacado"></i>
-      <i class="cabezal"></i>
-    </div>
-    <span class="mono">23:59</span>
-  </div>
 </section>
 
 <div class="cinta" aria-hidden="true"><div class="cinta-pista" id="cinta"></div></div>
+
+<section class="noche" id="noche" aria-labelledby="noche-titulo">
+  <div class="noche-escena">
+    <img class="noche-fija" src="img/noche/interior.jpg" alt="Interior de una peluquería cerrada, de noche: el móvil del mostrador sigue encendido" width="1600" height="900" loading="lazy">
+    <canvas class="noche-lienzo" aria-hidden="true"></canvas>
+    <p class="noche-reloj" aria-hidden="true"><span id="noche-hora">21:00</span></p>
+
+    <div class="noche-texto t1" data-de="-1" data-a=".2">
+      <h2 id="noche-titulo">Son las nueve. Bajas la persiana.</h2>
+      <p>Por hoy has terminado de atender.</p>
+    </div>
+    <div class="noche-texto t2" data-de=".25" data-a=".45">
+      <p class="titular">Dentro, el trabajo <em>sigue</em>.</p>
+    </div>
+
+    <ul class="noche-avisos">
+      <li data-de=".5" data-a=".78"><time>21:12</time><b>Llamada atendida</b><span>La recepcionista virtual da cita: mañana, 10:30.</span></li>
+      <li data-de=".56" data-a=".78"><time>22:30</time><b>«¿Abrís el domingo?»</b><span>El asistente contesta: sí, de 10:00 a 14:00.</span></li>
+      <li data-de=".62" data-a=".78"><time>23:41</time><b>Reserva desde la web</b><span>Laura, corte y peinado, viernes a las 19:00.</span></li>
+    </ul>
+
+    <div class="noche-movil" data-de=".9" data-a="2" aria-hidden="true">
+      <b class="noche-movil-hora">08:05</b>
+      <span class="noche-nota"><b>Reserva nueva</b>Laura, viernes 19:00</span>
+      <span class="noche-nota"><b>Cita apuntada</b>Hoy, 10:30</span>
+      <span class="noche-nota"><b>Asistente</b>1 duda resuelta</span>
+    </div>
+    <div class="noche-texto t4" data-de=".88" data-a="2">
+      <p class="titular">Abres y ya está <em>todo apuntado</em>.</p>
+      <a class="boton" href="#contacto" data-wa="Hola, he visto la web de SilentCodex y quiero que mi negocio siga atendiendo cuando cierro.">Lo quiero en mi negocio</a>
+    </div>
+    <p class="noche-ejemplo">Ejemplo. Imágenes hechas con IA.</p>
+  </div>
+</section>
 
 <section class="recorrido" id="recorrido" aria-labelledby="recorrido-titulo">
   <div class="ancho recorrido-texto aparece">
@@ -192,8 +177,21 @@
 </section>
 
 <section class="servicios" id="servicios">
+  <div class="cubo">
+    <div class="cubo-escena">
+      <h2>Tres cosas que hacemos, y tres más que suelen pedirnos después</h2>
+      <div class="cubo-caja">
+        <img class="cubo-fijo" src="img/cubo/abierto.jpg" alt="El cubo de SilentCodex en cristal, abierto en tres piezas" width="900" height="900" loading="lazy">
+        <canvas class="cubo-lienzo" aria-hidden="true"></canvas>
+        <ul class="cubo-piezas">
+          <li><a href="#webs"><b>Webs</b><span>Te encuentran y reservan</span></a></li>
+          <li><a href="#redes"><b>Redes</b><span>Vídeos para Instagram y TikTok</span></a></li>
+          <li><a href="#youtube"><b>YouTube</b><span>Un canal que publica solo</span></a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
   <div class="ancho">
-    <h2 class="aparece">Tres cosas que hacemos, y tres más que suelen pedirnos después</h2>
 
     <div class="grupo aparece" id="webs"><h3>Webs para negocios</h3><span class="mono">01 · Dos clases</span></div>
     <div class="clases">
@@ -224,13 +222,13 @@
       </article>
     </div>
 
-    <div class="grupo aparece"><h3>Contenido para redes</h3><span class="mono">02 · 9:16</span></div>
+    <div class="grupo aparece" id="redes"><h3>Contenido para redes</h3><span class="mono">02 · 9:16</span></div>
     <article class="servicio redes aparece">
-      <div class="tira" role="group" aria-label="Fotogramas de vídeos de ejemplo generados con IA">
-        <img src="img/reel_1.jpg" alt="Atardecer en un puerto deportivo, fotograma de ejemplo" width="768" height="1344" loading="lazy">
-        <img src="img/reel_2.jpg" alt="Tabla de gambas a la plancha, fotograma de ejemplo" width="768" height="1344" loading="lazy">
+      <div class="tira" role="group" aria-label="Vídeos de ejemplo generados con IA">
+        <video class="reel" src="video/reel_1.mp4" poster="img/reel_1.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Atardecer en un puerto deportivo, vídeo de ejemplo"></video>
+        <video class="reel" src="video/reel_2.mp4" poster="img/reel_2.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Gambas a la plancha recién hechas, vídeo de ejemplo"></video>
         <img src="img/reel_3.jpg" alt="Fotograma de ejemplo de un vídeo corto" width="768" height="1344" loading="lazy">
-        <img src="img/reel_4.jpg" alt="Fotograma de ejemplo de un vídeo corto" width="768" height="1344" loading="lazy">
+        <video class="reel" src="video/reel_4.mp4" poster="img/reel_4.jpg" width="720" height="1280" muted loop playsinline preload="none" aria-label="Desayuno con café y tostada de tomate, vídeo de ejemplo"></video>
       </div>
       <div class="servicio-texto">
         <h4>Contenido para Instagram y TikTok</h4>
@@ -245,8 +243,14 @@
       </div>
     </article>
 
-    <div class="grupo aparece"><h3>Canales de YouTube</h3><span class="mono">03 · 16:9</span></div>
+    <div class="grupo aparece" id="youtube"><h3>Canales de YouTube</h3><span class="mono">03 · 16:9</span></div>
     <article class="youtube aparece">
+      <figure class="reproductor">
+        <video class="reel" src="video/faro.mp4" poster="img/faro.jpg" width="1280" height="720" muted loop playsinline preload="none" aria-label="Ejemplo de documental: un faro sobre un acantilado al anochecer"></video>
+        <p class="subtitulos" aria-hidden="true"><span>Durante cien años,</span><span>esta luz no se apagó</span><span>ni una sola noche.</span></p>
+        <i class="reproductor-barra" aria-hidden="true"></i>
+        <figcaption>Ejemplo hecho con IA</figcaption>
+      </figure>
       <div>
         <h4>Canales de YouTube automatizados</h4>
         <p>Un canal sin salir en cámara: documentales narrados, historias o explicaciones de tu tema. Montamos la cadena completa y la dejamos publicando con el ritmo que elijas.</p>
@@ -288,23 +292,27 @@
   <div class="ancho">
     <p class="etiqueta aparece">Antes y después</p>
     <h2 class="aparece">El mismo sitio, otro negocio</h2>
-    <p class="entrada-seccion aparece">Arrastra la barra y mira el cambio: del pulpo en la tabla de la cocina al plato servido en la mesa, del local vacío al local lleno. Es el tipo de antes y después que preparamos para tu web y tus redes, y el que buscamos que pase en tu negocio.</p>
+    <p class="entrada-seccion aparece">El mismo plato y el mismo bar. Pasa el dedo por la foto y mira lo que cambia.</p>
     <div class="comparadores">
-      <figure class="comparador aparece">
-        <img src="img/plato.jpg?v=2" alt="Después: plato de pulpo a la gallega con patatas, servido en la mesa con pan y vino" width="1536" height="1024" loading="lazy">
-        <div class="comparador-antes"><img src="img/plato_antes.jpg?v=2" alt="Antes: un cocinero cortando el pulpo y las patatas en la tabla de la cocina" width="1536" height="1024" loading="lazy"></div>
+      <figure class="cambio aparece">
+        <div class="comparador">
+        <img src="img/plato.jpg?v=3" alt="Después: plato de pulpo a la gallega con patatas, servido en la mesa con pan y vino" width="1536" height="1024" loading="lazy">
+        <div class="comparador-antes"><img src="img/plato_antes.jpg?v=4" alt="Antes: el mismo plato en la encimera de la cocina, manchado, entre trapos y con mala luz" width="1536" height="1024" loading="lazy"></div>
         <span class="comparador-etiqueta izq">Antes</span><span class="comparador-etiqueta der">Después</span>
         <span class="comparador-tirador" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Comparar antes y después del plato">
-        <figcaption>De la cocina a tu mesa</figcaption>
+        </div>
+        <figcaption><b>Tu foto, lista para vender</b>Nos mandas la del móvil y te la devolvemos así para tu web y tus redes.</figcaption>
       </figure>
-      <figure class="comparador aparece">
+      <figure class="cambio aparece">
+        <div class="comparador">
         <img src="img/local.jpg?v=2" alt="Después: bar de tapas lleno de clientes comiendo y brindando" width="1536" height="1024" loading="lazy">
-        <div class="comparador-antes"><img src="img/local_antes.jpg?v=2" alt="Antes: el mismo bar de tapas con todas las mesas vacías" width="1536" height="1024" loading="lazy"></div>
+        <div class="comparador-antes"><img src="img/local_antes.jpg?v=3" alt="Antes: el mismo bar de tapas con todas las mesas vacías" width="1536" height="1024" loading="lazy"></div>
         <span class="comparador-etiqueta izq">Antes</span><span class="comparador-etiqueta der">Después</span>
         <span class="comparador-tirador" aria-hidden="true"></span>
         <input type="range" min="0" max="100" value="50" step="0.1" aria-label="Comparar antes y después del local">
-        <figcaption>Del local vacío al local lleno</figcaption>
+        </div>
+        <figcaption><b>El local, como quieres verlo</b>Lo que buscamos: que más gente te encuentre y reserve.</figcaption>
       </figure>
     </div>
     <p class="aclaracion aparece">Imágenes de ejemplo hechas con IA, no trabajos de clientes.</p>
@@ -431,13 +439,21 @@
 
 <section class="contacto" id="contacto">
   <div class="ancho">
-    <h2 class="aparece">¿Hablamos?</h2>
-    <p class="aparece">Estés donde estés de España, escríbenos y te contesta una persona del equipo. Si quieres, dinos el nombre de tu negocio y te preparamos la muestra.</p>
-    <div class="acciones aparece" id="vias-contacto">
-      <a class="boton" id="enlace-wa" href="https://wa.me/34604109720" data-wa="Hola, he visto la web de SilentCodex y quiero información.">WhatsApp · 604 10 97 20</a>
-      <a class="enlace" id="enlace-correo" href="mailto:silentcodexx@gmail.com">silentcodexx@gmail.com</a>
+    <h2 class="aparece">¿Cómo se llama tu negocio?</h2>
+    <p class="aparece">Escríbelo y míralo en el rótulo. Te preparamos gratis una muestra con ese nombre y te contesta una persona del equipo.</p>
+    <div class="aparece rotulo-campo">
+      <label for="rotulo-nombre">Nombre de tu negocio</label>
+      <input id="rotulo-nombre" maxlength="24" autocomplete="organization" placeholder="Por ejemplo, Bar La Plaza">
     </div>
+    <div class="acciones aparece" id="vias-contacto">
+      <a class="boton" id="enlace-wa" href="https://wa.me/34604109720" data-wa="Hola, he visto la web de SilentCodex y quiero una muestra gratis para mi negocio.">Pedir mi muestra por WhatsApp</a>
+    </div>
+    <p class="contacto-datos aparece"><a href="tel:+34604109720">604 10 97 20</a> · <a id="enlace-correo" href="mailto:silentcodexx@gmail.com">silentcodexx@gmail.com</a></p>
     <p class="pendiente" id="contacto-pendiente" hidden>Falta poner el WhatsApp y el correo en <code>app.js</code>. No publiques la web sin ellos.</p>
+  </div>
+  <div class="contacto-local" aria-hidden="true">
+    <video class="reel contacto-video" src="video/manana.mp4" poster="img/manana.jpg" width="1280" height="720" muted loop playsinline preload="none"></video>
+    <span class="rotulo"><span id="rotulo-texto">Tu negocio</span></span>
   </div>
 </section>
 
@@ -460,7 +476,7 @@
 </div>
 
 <script src="mapa.js?v=1" defer></script>
-<script src="app.js?v=14" defer></script>
+<script src="app.js?v=17" defer></script>
 <script src="contador.js?v=1" defer></script>
 </body>
 </html>

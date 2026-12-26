@@ -70,10 +70,35 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
   const raiz = document.documentElement;
 
   // Comparadores antes/después: la barra se arrastra con ratón, dedo o teclado (es un input range)
+  // Al bajar, la barra se mueve sola y descubre el «después»; en cuanto la persona toca la foto, manda ella.
   document.querySelectorAll(".comparador").forEach((c) => {
     const barra = c.querySelector("input");
-    const poner = () => c.style.setProperty("--pos", barra.value + "%");
-    barra.addEventListener("input", poner);
+    let suya = false, x0 = 0, y0 = 0, dedo = null, arrastra = false;
+    const poner = () => {
+      c.style.setProperty("--pos", barra.value + "%");
+      c.classList.toggle("sin-antes", +barra.value < 24); c.classList.toggle("sin-despues", +barra.value > 72);
+    };
+    const llevar = (x) => { const r = c.getBoundingClientRect(); barra.value = Math.min(100, Math.max(0, (x - r.left) / r.width * 100)); poner(); };
+    barra.addEventListener("input", () => { suya = true; poner(); });
+    c.addEventListener("pointerdown", (e) => {
+      dedo = e.pointerId; x0 = e.clientX; y0 = e.clientY; arrastra = e.pointerType === "mouse";
+      if (arrastra) { e.preventDefault(); barra.focus({ preventScroll: true }); suya = true; c.setPointerCapture(dedo); llevar(e.clientX); }
+    });
+    c.addEventListener("pointermove", (e) => {
+      if (e.pointerId !== dedo) return;
+      if (!arrastra && Math.abs(e.clientX - x0) > 6 && Math.abs(e.clientX - x0) > Math.abs(e.clientY - y0)) { arrastra = suya = true; c.setPointerCapture(dedo); }
+      if (arrastra) llevar(e.clientX);
+    });
+    c.addEventListener("pointerup", (e) => { if (e.pointerId === dedo && !arrastra) { suya = true; llevar(e.clientX); } dedo = null; });
+    c.addEventListener("pointercancel", () => { dedo = null; });
+    const conScroll = () => {
+      if (suya) return;
+      const r = c.getBoundingClientRect(), centro = (r.top + r.height / 2) / innerHeight; // 1 = abajo de la pantalla, 0 = arriba
+      if (centro < -.3 || centro > 1.3) return;
+      const k = Math.min(1, Math.max(0, (.8 - centro) / .45)), s = k * k * (3 - 2 * k);
+      barra.value = 90 - 78 * s; poner();
+    };
+    if (!quieto) { addEventListener("scroll", () => requestAnimationFrame(conScroll), { passive: true }); conScroll(); }
     poner();
   });
 
@@ -574,7 +599,7 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
   }, { passive: true });
 
   // Titulares que suben palabra a palabra al entrar en pantalla
-  const titulares = $$(".servicios > .ancho > h2, .antes-despues h2, .demo h2, .calculo h2, .precios h2, .proceso > h2, .zonas h2, .preguntas h2");
+  const titulares = $$(".antes-despues h2, .demo h2, .calculo h2, .precios h2, .proceso > h2, .zonas h2, .preguntas h2");
   const verTit = "IntersectionObserver" in window ? new IntersectionObserver((es) => es.forEach((e) => {
     if (e.isIntersecting) { e.target.classList.add("visto"); verTit.unobserve(e.target); }
   }), { threshold: 0.2 }) : null;
@@ -832,4 +857,163 @@ const CONTACTO = { whatsapp: "34604109720", correo: "silentcodexx@gmail.com" };
   pausa.addEventListener("click", () => { parada = !v.paused; if (parada) v.pause(); else play(); });
   sonido.addEventListener("click", () => { v.muted = !v.muted; if (!v.muted) { v.currentTime = 0; parada = false; play(); } });
   if ("IntersectionObserver" in window) new IntersectionObserver(([e]) => { if (!e.isIntersecting) v.pause(); else if (!parada) play(); }, { threshold: [0, .3] }).observe(v);
+})();
+
+// ===== v11 (2026-12-26): «La noche», la película que avanza al deslizar, y los vídeos cortos de redes =====
+// Los fotogramas están en img/noche: «d» para pantallas anchas y «m» para verticales. Se cargan al acercarse a la sección.
+(() => {
+  if (document.documentElement.classList.contains("quieto")) return;
+
+  // Vídeos cortos: se mueven solo mientras se ven
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) e.target.play().catch(() => {}); else e.target.pause(); }), { threshold: .25 });
+    document.querySelectorAll("video.reel").forEach((v) => { v.muted = true; io.observe(v); });
+  }
+
+  const sec = document.querySelector(".noche");
+  if (!sec) return;
+  const cv = sec.querySelector("canvas"), cx = cv.getContext("2d"), hora = document.getElementById("noche-hora"), reloj = sec.querySelector(".noche-reloj");
+  const pasos = [...sec.querySelectorAll("[data-de]")].map((el) => ({ el, de: +el.dataset.de, a: +el.dataset.a }));
+  const movil = sec.querySelector(".noche-movil");
+  const JUEGOS = { d: { n: 121, w: 1600, h: 900 }, m: { n: 97, w: 720, h: 1280 } };
+  const PANTALLA = { x: .4475, y: .298, w: .1056, h: .397 }; // dónde cae la pantalla del móvil en el último fotograma (en tanto por uno de 1600 x 900)
+  const INICIO = .09, FIN = .86; // la película acaba aquí; el resto del recorrido se queda en el móvil
+  const HORAS = [[0, 1260], [.2, 1262], [.5, 1272], [.56, 1350], [.62, 1421], [.76, 1500], [.88, 1925], [1, 1925]]; // avance -> minutos
+
+  let tipo = "", fotos = [], W = 0, H = 0, p = 0, visible = false, pedido = false, cargando = false;
+  const limita = (v) => Math.min(1, Math.max(0, v));
+
+  const cargar = () => {
+    const t = innerWidth / innerHeight < .85 ? "m" : "d";
+    if (t === tipo) return;
+    tipo = t; const lista = fotos = new Array(JUEGOS[t].n);
+    // primero uno de cada ocho (ya se puede deslizar) y después los demás
+    const orden = [], visto = new Set();
+    for (const salto of [8, 4, 2, 1]) for (let i = 0; i < lista.length; i += salto) if (!visto.has(i)) { visto.add(i); orden.push(i); }
+    let k = 0;
+    const siguiente = () => {
+      if (k >= orden.length || lista !== fotos) return;
+      const i = orden[k++], im = new Image();
+      im.onload = () => { lista[i] = im; pedir(); siguiente(); };
+      im.onerror = siguiente;
+      im.src = "img/noche/" + t + String(i).padStart(3, "0") + ".webp";
+    };
+    for (let i = 0; i < 6; i++) siguiente();
+  };
+
+  const encaje = () => { const j = JUEGOS[tipo], e = Math.max(W / j.w, H / j.h); return [e, (W - j.w * e) / 2, (H - j.h * e) / 2, j]; };
+  const tam = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 1.5);
+    W = cv.clientWidth; H = cv.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (cargando) cargar();
+    if (tipo) {
+      // el juego vertical es el centro del ancho: mismo alto, 9/16 de recorte
+      const [e, ox, oy, j] = encaje(), anchoTotal = j.h * 16 / 9, corte = (anchoTotal - j.w) / 2;
+      movil.style.setProperty("--mx", ox + (PANTALLA.x * anchoTotal - corte) * e + "px");
+      movil.style.setProperty("--my", oy + PANTALLA.y * j.h * e + "px");
+      movil.style.setProperty("--mw", PANTALLA.w * anchoTotal * e + "px");
+      movil.style.setProperty("--mh", PANTALLA.h * j.h * e + "px");
+    }
+    pedir();
+  };
+
+  const pintar = () => {
+    pedido = false;
+    if (!visible || !tipo) return;
+    const r = sec.getBoundingClientRect(), obj = limita(-r.top / (r.height - innerHeight));
+    p += (obj - p) * .16;
+    if (Math.abs(obj - p) < .0004) p = obj; else pedir();
+
+    // fotograma: el más cercano que ya esté cargado
+    const quiero = Math.round(limita((p - INICIO) / (FIN - INICIO)) * (fotos.length - 1));
+    let im = null;
+    for (let d = 0; d < fotos.length && !im; d++) im = fotos[quiero - d] || fotos[quiero + d];
+    if (im) { const [e, ox, oy, j] = encaje(); cx.drawImage(im, ox, oy, j.w * e, j.h * e); }
+
+    for (const s of pasos) {
+      const o = Math.min(limita((p - s.de) / .045), limita((s.a - p) / .045));
+      s.el.style.setProperty("--o", o.toFixed(3)); s.el.style.setProperty("--d", p > (s.de + s.a) / 2 ? -1 : 1);
+      s.el.classList.toggle("ver", o > .01);
+    }
+    let k = 1; while (k < HORAS.length - 1 && p > HORAS[k][0]) k++;
+    const [p0, m0] = HORAS[k - 1], [p1, m1] = HORAS[k], min = Math.round(m0 + (m1 - m0) * limita((p - p0) / (p1 - p0))) % 1440;
+    hora.textContent = String(Math.floor(min / 60)).padStart(2, "0") + ":" + String(min % 60).padStart(2, "0");
+    reloj.style.opacity = 1 - limita((p - .85) / .04); // al final la hora ya sale en el móvil
+  };
+  function pedir() { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } }
+
+  new IntersectionObserver(([e], io) => { if (e.isIntersecting) { io.disconnect(); cargando = true; tam(); } }, { rootMargin: "150% 0px" }).observe(sec);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; pedir(); }).observe(sec);
+  new ResizeObserver(tam).observe(cv);
+  addEventListener("scroll", pedir, { passive: true });
+})();
+
+// ===== v12 (2026-12-26): el cubo de cristal que se abre en tres al deslizar (fotogramas en img/cubo) =====
+(() => {
+  const sec = document.querySelector(".cubo");
+  if (!sec || document.documentElement.classList.contains("quieto")) return;
+  const cv = sec.querySelector("canvas"), cx = cv.getContext("2d"), piezas = [...sec.querySelectorAll(".cubo-piezas li")];
+  const N = 81, FIN = .62, fotos = new Array(N), limita = (v) => Math.min(1, Math.max(0, v));
+  let p = 0, visible = false, pedido = false;
+  const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(pintar); } };
+  const pintar = () => {
+    pedido = false;
+    if (!visible) return;
+    const r = sec.getBoundingClientRect(), obj = limita((innerHeight * .35 - r.top) / (r.height - innerHeight * .65)); // empieza a girar un poco antes de llegar
+    p += (obj - p) * .16;
+    if (Math.abs(obj - p) < .0004) p = obj; else pedir();
+    const quiero = Math.round(limita(p / FIN) * (N - 1));
+    let im = null;
+    for (let d = 0; d < N && !im; d++) im = fotos[quiero - d] || fotos[quiero + d];
+    if (im) cx.drawImage(im, 0, 0, cv.width, cv.height);
+    piezas.forEach((li, i) => { const o = limita((p - .5 - i * .07) / .07); li.style.setProperty("--o", o.toFixed(3)); li.classList.toggle("ver", o > .01); });
+  };
+  new ResizeObserver(() => { cv.width = cv.height = Math.min(900, Math.round(cv.clientWidth * Math.min(devicePixelRatio || 1, 2))); pedir(); }).observe(cv);
+  new IntersectionObserver(([e]) => { visible = e.isIntersecting; pedir(); }).observe(sec);
+  new IntersectionObserver(([e], io) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const orden = [], visto = new Set();
+    for (const salto of [8, 4, 2, 1]) for (let i = 0; i < N; i += salto) if (!visto.has(i)) { visto.add(i); orden.push(i); }
+    const siguiente = () => {
+      if (!orden.length) return;
+      const i = orden.shift(), im = new Image();
+      im.onload = () => { fotos[i] = im; pedir(); siguiente(); };
+      im.onerror = siguiente;
+      im.src = "img/cubo/c" + String(i).padStart(3, "0") + ".webp";
+    };
+    for (let i = 0; i < 6; i++) siguiente();
+  }, { rootMargin: "150% 0px" }).observe(sec);
+  addEventListener("scroll", pedir, { passive: true });
+})();
+
+// ===== v13 (2026-12-26): el rótulo del local lleva el nombre que escribe la persona =====
+// Lo escrito no sale del navegador: solo va en el mensaje de WhatsApp si pulsa el botón.
+(() => {
+  const campo = document.getElementById("rotulo-nombre"), texto = document.getElementById("rotulo-texto"), wa = document.getElementById("enlace-wa");
+  const local = document.querySelector(".contacto-local"), rotulo = document.querySelector(".rotulo");
+  if (!campo || !local) return;
+  const R = { x: .41, y: .045, w: .18, h: .095 }; // el rótulo dentro del vídeo, en tanto por uno
+  let ancho = 0, alto = 0;
+  const letra = () => {
+    texto.style.fontSize = "100px";
+    const e = Math.min(ancho * .9 / texto.offsetWidth, alto * .62 / 100);
+    texto.style.fontSize = (100 * e).toFixed(1) + "px";
+  };
+  const colocar = () => { // el vídeo se recorta para llenar su hueco («cover», pegado arriba)
+    const W = local.clientWidth, H = local.clientHeight, e = Math.max(W / 1280, H / 720);
+    ancho = R.w * 1280 * e; alto = R.h * 720 * e;
+    rotulo.style.left = (W - 1280 * e) / 2 + R.x * 1280 * e + "px"; rotulo.style.top = R.y * 720 * e + "px";
+    rotulo.style.width = ancho + "px"; rotulo.style.height = alto + "px";
+    letra();
+  };
+  const escribir = () => {
+    const n = campo.value.trim();
+    texto.textContent = n || "Tu negocio"; local.classList.toggle("encendido", !!n); letra();
+    const msg = n ? "Hola, he visto la web de SilentCodex y quiero una muestra gratis para mi negocio. Se llama: " + n : wa.dataset.wa;
+    wa.href = "https://wa.me/" + CONTACTO.whatsapp + "?text=" + encodeURIComponent(msg);
+  };
+  campo.addEventListener("input", escribir);
+  new ResizeObserver(colocar).observe(local);
+  if (document.fonts) document.fonts.ready.then(colocar);
 })();
